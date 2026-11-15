@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>第8回：株式 – ファイナンス入門演習</title>
+<title>第8回：株式の価格評価 – ファイナンス入門演習</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -117,7 +117,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/08/index.html">第8回：株式</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/08/index.html">第8回：株式の価格評価</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
@@ -187,7 +187,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../lessons/08/index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">第8回：株式</span></a>
+ <span class="menu-text">第8回：株式の価格評価</span></a>
   </div>
 </li>
     </ul>
@@ -201,32 +201,29 @@ window.Quarto = {
    
   <ul>
   <li><a href="#到達目標" id="toc-到達目標" class="nav-link active" data-scroll-target="#到達目標">到達目標</a></li>
-  <li><a href="#株式の基礎知識" id="toc-株式の基礎知識" class="nav-link" data-scroll-target="#株式の基礎知識">株式の基礎知識</a>
+  <li><a href="#基本事項" id="toc-基本事項" class="nav-link" data-scroll-target="#基本事項">基本事項</a>
   <ul class="collapse">
-  <li><a href="#株主の権利" id="toc-株主の権利" class="nav-link" data-scroll-target="#株主の権利">株主の権利</a></li>
-  <li><a href="#株式と債券の違い" id="toc-株式と債券の違い" class="nav-link" data-scroll-target="#株式と債券の違い">株式と債券の違い</a></li>
-  </ul></li>
-  <li><a href="#株式投資の収益" id="toc-株式投資の収益" class="nav-link" data-scroll-target="#株式投資の収益">株式投資の収益</a></li>
   <li><a href="#配当割引モデル" id="toc-配当割引モデル" class="nav-link" data-scroll-target="#配当割引モデル">配当割引モデル</a></li>
-  <li><a href="#例1例2ゼロ成長と定率成長" id="toc-例1例2ゼロ成長と定率成長" class="nav-link" data-scroll-target="#例1例2ゼロ成長と定率成長">例1・例2：ゼロ成長と定率成長</a>
-  <ul class="collapse">
   <li><a href="#ゼロ成長モデル" id="toc-ゼロ成長モデル" class="nav-link" data-scroll-target="#ゼロ成長モデル">ゼロ成長モデル</a></li>
-  <li><a href="#例1" id="toc-例1" class="nav-link" data-scroll-target="#例1">例1</a></li>
   <li><a href="#定率成長モデル" id="toc-定率成長モデル" class="nav-link" data-scroll-target="#定率成長モデル">定率成長モデル</a></li>
-  <li><a href="#例2" id="toc-例2" class="nav-link" data-scroll-target="#例2">例2</a></li>
-  <li><a href="#配当と現在価値の推移" id="toc-配当と現在価値の推移" class="nav-link" data-scroll-target="#配当と現在価値の推移">配当と現在価値の推移</a></li>
+  <li><a href="#段階成長モデル" id="toc-段階成長モデル" class="nav-link" data-scroll-target="#段階成長モデル">2段階成長モデル</a></li>
   </ul></li>
-  <li><a href="#例32段階成長モデル" id="toc-例32段階成長モデル" class="nav-link" data-scroll-target="#例32段階成長モデル">例3：2段階成長モデル</a>
+  <li><a href="#練習1ゼロ成長モデル" id="toc-練習1ゼロ成長モデル" class="nav-link" data-scroll-target="#練習1ゼロ成長モデル">練習1：ゼロ成長モデル</a>
   <ul class="collapse">
-  <li><a href="#例3" id="toc-例3" class="nav-link" data-scroll-target="#例3">例3</a></li>
-  <li><a href="#各年の配当を求める" id="toc-各年の配当を求める" class="nav-link" data-scroll-target="#各年の配当を求める">1. 各年の配当を求める</a></li>
-  <li><a href="#年後の株価を求める" id="toc-年後の株価を求める" class="nav-link" data-scroll-target="#年後の株価を求める">2. 3年後の株価を求める</a></li>
-  <li><a href="#現在価値を合計する" id="toc-現在価値を合計する" class="nav-link" data-scroll-target="#現在価値を合計する">3. 現在価値を合計する</a></li>
-  <li><a href="#npv関数で確認する" id="toc-npv関数で確認する" class="nav-link" data-scroll-target="#npv関数で確認する">4. NPV関数で確認する</a></li>
+  <li><a href="#公式と各年の現在価値から求める" id="toc-公式と各年の現在価値から求める" class="nav-link" data-scroll-target="#公式と各年の現在価値から求める">公式と各年の現在価値から求める</a></li>
   </ul></li>
-  <li><a href="#練習1理論株価と市場株価" id="toc-練習1理論株価と市場株価" class="nav-link" data-scroll-target="#練習1理論株価と市場株価">練習1：理論株価と市場株価</a></li>
-  <li><a href="#練習22段階成長モデル" id="toc-練習22段階成長モデル" class="nav-link" data-scroll-target="#練習22段階成長モデル">練習2：2段階成長モデル</a></li>
-  <li><a href="#振り返り" id="toc-振り返り" class="nav-link" data-scroll-target="#振り返り">振り返り</a></li>
+  <li><a href="#練習2定率成長モデル" id="toc-練習2定率成長モデル" class="nav-link" data-scroll-target="#練習2定率成長モデル">練習2：定率成長モデル</a>
+  <ul class="collapse">
+  <li><a href="#公式と各年の現在価値から求める-1" id="toc-公式と各年の現在価値から求める-1" class="nav-link" data-scroll-target="#公式と各年の現在価値から求める-1">公式と各年の現在価値から求める</a></li>
+  </ul></li>
+  <li><a href="#練習32段階成長モデル" id="toc-練習32段階成長モデル" class="nav-link" data-scroll-target="#練習32段階成長モデル">練習3：2段階成長モデル</a>
+  <ul class="collapse">
+  <li><a href="#配当と現在価値を150年目まで求める" id="toc-配当と現在価値を150年目まで求める" class="nav-link" data-scroll-target="#配当と現在価値を150年目まで求める">配当と現在価値を150年目まで求める</a></li>
+  </ul></li>
+  <li><a href="#授業内課題" id="toc-授業内課題" class="nav-link" data-scroll-target="#授業内課題">授業内課題</a>
+  <ul class="collapse">
+  <li><a href="#提出方法締切" id="toc-提出方法締切" class="nav-link" data-scroll-target="#提出方法締切">提出方法・締切</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -235,7 +232,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">第8回：株式</h1>
+<h1 class="title">第8回：株式の価格評価</h1>
 </div>
 
 
@@ -252,155 +249,19 @@ window.Quarto = {
 </header>
 
 
+<p><strong>使用するExcelファイルのダウンロード</strong></p>
 <p><a href="files/ファイナンス入門演習_第8回.xlsx" class="btn btn-primary" download="ファイナンス入門演習_第8回.xlsx">ファイナンス入門演習_第8回.xlsxをダウンロード</a></p>
-<p>Excelファイルを開き、黄色のセルに数式を入力する。青字の数値は問題の条件である。金額はすべて1株当たり・円で示す。途中では丸めず、セルの表示形式で小数点以下の桁数を調整する。</p>
 <section id="到達目標" class="level2">
 <h2 class="anchored" data-anchor-id="到達目標">到達目標</h2>
 <ul>
-<li>株主の権利と、株式・債券の違いを説明できる。</li>
-<li>配当と売却価格から、株式投資の収益を計算できる。</li>
-<li>ゼロ成長・定率成長・2段階成長の各モデルで理論株価を求め、市場株価と比較できる。</li>
+<li>配当割引モデルの考え方を理解できる。</li>
+<li>ゼロ成長・定率成長・2段階成長の各モデルで理論株価を求められる。</li>
 </ul>
 </section>
-<section id="株式の基礎知識" class="level2">
-<h2 class="anchored" data-anchor-id="株式の基礎知識">株式の基礎知識</h2>
-<p><strong>株式（Stock）</strong>とは、<u>株式会社の株主としての地位を表すもの</u>である。株式会社に出資する会社の所有者を<strong>株主（Shareholder）</strong>という。</p>
-<section id="株主の権利" class="level3">
-<h3 class="anchored" data-anchor-id="株主の権利">株主の権利</h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>権利</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>議決権（Voting Right）</td>
-<td>株主総会で、取締役の選任や重要な決議事項について議決権を行使できる。</td>
-</tr>
-<tr class="even">
-<td>残余財産請求権（Residual Claim）</td>
-<td>会社の清算時に、すべての債権者への支払いが終わった後、残余財産があれば分配を受ける。</td>
-</tr>
-<tr class="odd">
-<td>配当を受け取る権利</td>
-<td>会社が得た利益の一部を、保有株式数に応じて配当として受け取る。</td>
-</tr>
-</tbody>
-</table>
-<p><strong>配当（Dividend）</strong>とは、会社が得た利益の一部を株主に還元する現金である。1株当たりの金額を<strong>1株当たり配当（Dividend Per Share：DPS）</strong>という。</p>
-<p><u>配当の額は企業の業績や経営方針によって左右され、確約されていない。</u> 増配・減配のほか、配当を行わない無配の場合もある。</p>
-</section>
-<section id="株式と債券の違い" class="level3">
-<h3 class="anchored" data-anchor-id="株式と債券の違い">株式と債券の違い</h3>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>項目</th>
-<th>債券（固定利付社債）</th>
-<th>株式（普通株）</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>投資家の立場</td>
-<td>債権者</td>
-<td>株主（所有者）</td>
-</tr>
-<tr class="even">
-<td>満期・返済の約束</td>
-<td>あり</td>
-<td>なし</td>
-</tr>
-<tr class="odd">
-<td>保有中の受取り</td>
-<td>約束された利息</td>
-<td>配当（額は不確実）</td>
-</tr>
-<tr class="even">
-<td>資金の分配</td>
-<td>優先</td>
-<td>劣後</td>
-</tr>
-<tr class="odd">
-<td>経営への参加</td>
-<td>なし</td>
-<td>議決権あり</td>
-</tr>
-</tbody>
-</table>
-<p>株主は原則として出資金の返還を求めることはできない。<u>株式を他人に譲渡することで、投資資金を回収できる。</u></p>
-</section>
-</section>
-<section id="株式投資の収益" class="level2">
-<h2 class="anchored" data-anchor-id="株式投資の収益">株式投資の収益</h2>
-<p>株式投資の収益は、<strong>インカムゲイン（Income Gain）</strong>である配当収入と、<strong>キャピタルゲイン（Capital Gain）</strong>である値上がり益からなる。売却価格が購入価格を下回る場合は、<strong>キャピタルロス（Capital Loss）</strong>となる。</p>
-<p>「株式投資の収益」シートを使う。講義と同じく、1株1,000円で購入し、配当30円を受け取り、1,100円で売却した場合を計算する。</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>セル</th>
-<th>条件</th>
-<th style="text-align: right;">入力済みの値</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>C10</td>
-<td>購入価格</td>
-<td style="text-align: right;">1,000円</td>
-</tr>
-<tr class="even">
-<td>C11</td>
-<td>保有中の配当</td>
-<td style="text-align: right;">30円</td>
-</tr>
-<tr class="odd">
-<td>C12</td>
-<td>売却価格</td>
-<td style="text-align: right;">1,100円</td>
-</tr>
-</tbody>
-</table>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>セル</th>
-<th>求めるもの</th>
-<th>入力する数式</th>
-<th style="text-align: right;">結果</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>C16</td>
-<td>インカムゲイン</td>
-<td><code>=C11</code></td>
-<td style="text-align: right;">30円</td>
-</tr>
-<tr class="even">
-<td>C17</td>
-<td>キャピタルゲイン</td>
-<td><code>=C12-C10</code></td>
-<td style="text-align: right;">100円</td>
-</tr>
-<tr class="odd">
-<td>C18</td>
-<td>収益の合計</td>
-<td><code>=SUM(C16:C17)</code></td>
-<td style="text-align: right;">130円</td>
-</tr>
-</tbody>
-</table>
-<p>C12を900円に変えると、キャピタルゲインは−100円、収益の合計は−70円となる。配当があっても、収益全体がマイナスになる場合がある。確認後はC12を1,100円に戻す。</p>
-</section>
-<section id="配当割引モデル" class="level2">
-<h2 class="anchored" data-anchor-id="配当割引モデル">配当割引モデル</h2>
+<section id="基本事項" class="level2">
+<h2 class="anchored" data-anchor-id="基本事項">基本事項</h2>
+<section id="配当割引モデル" class="level3">
+<h3 class="anchored" data-anchor-id="配当割引モデル">配当割引モデル</h3>
 <p><u>株主に帰属する部分の価値を求めること</u>を<strong>株式価値評価（Equity Valuation）</strong>という。その1株当たりに相当する価格が<strong>理論株価</strong>である。</p>
 <p>株主が企業から受け取るキャッシュ・フローは配当である。1株を現在購入し、<span class="math inline">\(T\)</span>年後に売却する場合、保有期間中の配当と売却代金の現在価値を合計する。</p>
 <p><span class="math display">\[P_0=\sum_{t=1}^{T}\frac{D_t}{(1+k)^t}+\frac{P_T}{(1+k)^T}\]</span></p>
@@ -434,116 +295,71 @@ window.Quarto = {
 <p>将来の株価も、その後の配当の現在価値として考える。この関係を繰り返すと、<strong>配当割引モデル（Dividend Discount Model：DDM）</strong>が得られる。</p>
 <p><span class="math display">\[P_0=\sum_{t=1}^{\infty}\frac{D_t}{(1+k)^t}\]</span></p>
 <p><u>理論株価は、将来得られる配当の期待値を、要求収益率で割り引いた現在価値の合計である。</u></p>
-<p>理論株価と市場株価を比較し、理論株価が市場株価を上回れば<strong>割安</strong>、下回れば<strong>割高</strong>と評価する。</p>
 </section>
-<section id="例1例2ゼロ成長と定率成長" class="level2">
-<h2 class="anchored" data-anchor-id="例1例2ゼロ成長と定率成長">例1・例2：ゼロ成長と定率成長</h2>
-<p>「ゼロ・定率成長」シートを使う。</p>
 <section id="ゼロ成長モデル" class="level3">
 <h3 class="anchored" data-anchor-id="ゼロ成長モデル">ゼロ成長モデル</h3>
+<p>配当割引モデルの一般式から考える。</p>
+<p><span class="math display">\[
+P_0=\sum_{t=1}^{\infty}\frac{D_t}{(1+k)^t}
+=\frac{D_1}{1+k}+\frac{D_2}{(1+k)^2}+\frac{D_3}{(1+k)^3}+\cdots
+\]</span></p>
 <p>毎期の1株当たり配当<span class="math inline">\(D\)</span>が一定であると仮定するモデルを、<strong>ゼロ成長モデル（Zero-Growth Model）</strong>という。</p>
-<p><span class="math display">\[P_0=\frac{D}{k}\]</span></p>
+<p>この場合、<span class="math inline">\(D_1=D_2=D_3=\cdots=D\)</span>である。一般式に代入し、<span class="math inline">\(D/(1+k)\)</span>をくくり出す。</p>
+<p><span class="math display">\[
+\begin{aligned}
+P_0
+&amp;=\frac{D}{1+k}+\frac{D}{(1+k)^2}+\frac{D}{(1+k)^3}+\cdots\\[6pt]
+&amp;=\frac{D}{1+k}\left\{
+1+\frac{1}{1+k}+\left(\frac{1}{1+k}\right)^2+\cdots
+\right\}
+\end{aligned}
+\]</span></p>
+<p>中かっこの中は、初項が1、公比が<span class="math inline">\(1/(1+k)\)</span>の無限等比級数である。<span class="math inline">\(k&gt;0\)</span>であれば公比は1より小さいため、無限等比級数の和の公式を用いると、</p>
+<p><span class="math display">\[
+P_0
+=\frac{D}{1+k}\cdot\frac{1}{1-\dfrac{1}{1+k}}
+=\frac{D}{1+k}\cdot\frac{1+k}{k}
+=\frac{D}{k}
+\]</span></p>
+<p><u>ゼロ成長モデルの理論株価は、毎期一定の配当<span class="math inline">\(D\)</span>を要求収益率<span class="math inline">\(k\)</span>で割った値である。</u> ただし、<span class="math inline">\(k&gt;0\)</span>である。</p>
 </section>
-<section id="例1" class="level3 practice">
-<h3 class="anchored" data-anchor-id="例1">例1</h3>
-<p>企業Aは、1株当たり50円の配当を永久に支払う。要求収益率が10%のとき、理論株価を求めなさい。</p>
-</section>
-<p>C10に配当50円、C11に要求収益率10%が入っている。C16に <code>=C10/C11</code> を入力する。</p>
-<p><span class="math display">\[P_0=\frac{50}{0.10}=500\text{円}\]</span></p>
 <section id="定率成長モデル" class="level3">
 <h3 class="anchored" data-anchor-id="定率成長モデル">定率成長モデル</h3>
+<p>配当割引モデルの一般式から考える。</p>
+<p><span class="math display">\[
+P_0=\sum_{t=1}^{\infty}\frac{D_t}{(1+k)^t}
+=\frac{D_1}{1+k}+\frac{D_2}{(1+k)^2}+\frac{D_3}{(1+k)^3}+\cdots
+\]</span></p>
 <p>配当が一定の成長率<span class="math inline">\(g\)</span>で成長すると仮定するモデルを、<strong>定率成長モデル（Constant-Growth Model）</strong>という。ゴードン・モデルとも呼ばれる。</p>
-<p><span class="math display">\[D_t=D_1(1+g)^{t-1}\]</span></p>
-<p><span class="math display">\[P_0=\frac{D_1}{k-g}\qquad(k&gt;g)\]</span></p>
-<p><u>分子は、1年後の予想配当<span class="math inline">\(D_1\)</span>である。</u> また、将来の配当の現在価値の合計が有限になるためには、<span class="math inline">\(k&gt;g\)</span>が必要である。</p>
+<p>1年後の配当を<span class="math inline">\(D_1\)</span>とすると、各年の配当は次のようになる。</p>
+<p><span class="math display">\[
+D_2=D_1(1+g),\qquad D_3=D_1(1+g)^2,\qquad
+D_t=D_1(1+g)^{t-1}
+\]</span></p>
+<p>これを一般式に代入し、<span class="math inline">\(D_1/(1+k)\)</span>をくくり出す。</p>
+<p><span class="math display">\[
+\begin{aligned}
+P_0
+&amp;=\frac{D_1}{1+k}
++\frac{D_1(1+g)}{(1+k)^2}
++\frac{D_1(1+g)^2}{(1+k)^3}+\cdots\\[6pt]
+&amp;=\frac{D_1}{1+k}\left\{
+1+\frac{1+g}{1+k}
++\left(\frac{1+g}{1+k}\right)^2+\cdots
+\right\}
+\end{aligned}
+\]</span></p>
+<p>中かっこの中は、初項が1、公比が<span class="math inline">\((1+g)/(1+k)\)</span>の無限等比級数である。<span class="math inline">\(k&gt;g\)</span>であれば公比は1より小さいため、無限等比級数の和の公式を用いると、</p>
+<p><span class="math display">\[
+P_0
+=\frac{D_1}{1+k}\cdot\frac{1}{1-\dfrac{1+g}{1+k}}
+=\frac{D_1}{1+k}\cdot\frac{1+k}{k-g}
+=\frac{D_1}{k-g}
+\]</span></p>
+<p><u>定率成長モデルの理論株価は、1年後の予想配当<span class="math inline">\(D_1\)</span>を、要求収益率<span class="math inline">\(k\)</span>と配当成長率<span class="math inline">\(g\)</span>の差で割った値である。</u> ただし、<span class="math inline">\(k&gt;g\)</span>である。</p>
 </section>
-<section id="例2" class="level3 practice">
-<h3 class="anchored" data-anchor-id="例2">例2</h3>
-<p>企業Bの1年後の1株当たり配当は50円であり、その後は年率5%で成長する。要求収益率が10%のとき、理論株価を求めなさい。</p>
-</section>
-<p>D10に1年後の配当50円、D11に要求収益率10%、D12に成長率5%が入っている。D16に <code>=D10/(D11-D12)</code> を入力する。</p>
-<p><span class="math display">\[P_0=\frac{50}{0.10-0.05}=1{,}000\text{円}\]</span></p>
-<section id="配当と現在価値の推移" class="level3">
-<h3 class="anchored" data-anchor-id="配当と現在価値の推移">配当と現在価値の推移</h3>
-<p>各年の配当を計算し、成長の有無による違いを確認する。B21:B30には1～10年目が入っている。</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>セル</th>
-<th>求めるもの</th>
-<th>入力する数式</th>
-<th>コピー先</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>C21</td>
-<td>企業Aの配当</td>
-<td><code>=$C$10</code></td>
-<td>C30まで</td>
-</tr>
-<tr class="even">
-<td>D21</td>
-<td>企業Bの配当</td>
-<td><code>=$D$10*(1+$D$12)^(B21-1)</code></td>
-<td>D30まで</td>
-</tr>
-<tr class="odd">
-<td>E21</td>
-<td>企業Aの配当の現在価値</td>
-<td><code>=C21/(1+$C$11)^B21</code></td>
-<td>E30まで</td>
-</tr>
-<tr class="even">
-<td>F21</td>
-<td>企業Bの配当の現在価値</td>
-<td><code>=D21/(1+$D$11)^B21</code></td>
-<td>F30まで</td>
-</tr>
-</tbody>
-</table>
-<p><code>$C$10</code>のような<strong>絶対参照</strong>は、コピーしても参照先が動かない。<code>B21</code>のような<strong>相対参照</strong>は、下にコピーすると<code>B22</code>、<code>B23</code>と変化する。</p>
-<p>B20:D30を選択し、［挿入］から折れ線グラフを作成する。横軸を年、縦軸を1株当たり配当（円）とし、表の下に配置する。企業Aの配当は50円で一定であり、企業Bの配当は増加していく。</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>年</th>
-<th style="text-align: right;">企業Aの配当</th>
-<th style="text-align: right;">企業Bの配当</th>
-<th style="text-align: right;">企業Aの配当のPV</th>
-<th style="text-align: right;">企業Bの配当のPV</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1</td>
-<td style="text-align: right;">50.00</td>
-<td style="text-align: right;">50.00</td>
-<td style="text-align: right;">45.45</td>
-<td style="text-align: right;">45.45</td>
-</tr>
-<tr class="even">
-<td>3</td>
-<td style="text-align: right;">50.00</td>
-<td style="text-align: right;">55.13</td>
-<td style="text-align: right;">37.57</td>
-<td style="text-align: right;">41.42</td>
-</tr>
-<tr class="odd">
-<td>10</td>
-<td style="text-align: right;">50.00</td>
-<td style="text-align: right;">77.57</td>
-<td style="text-align: right;">19.28</td>
-<td style="text-align: right;">29.91</td>
-</tr>
-</tbody>
-</table>
-<p><u>理論株価には、表に表示した10年間だけでなく、11年目以降の配当も含まれる。</u></p>
-<p>D12を0%に変えると、企業Bの理論株価も500円となる。定率成長モデルで<span class="math inline">\(g=0\)</span>とすると、ゼロ成長モデルと一致する。確認後はD12を5%に戻す。</p>
-</section>
-</section>
-<section id="例32段階成長モデル" class="level2">
-<h2 class="anchored" data-anchor-id="例32段階成長モデル">例3：2段階成長モデル</h2>
+<section id="段階成長モデル" class="level3">
+<h3 class="anchored" data-anchor-id="段階成長モデル">2段階成長モデル</h3>
 <p>企業の成長段階に応じて、配当成長率が変化すると考えるモデルを、<strong>多段階配当割引モデル（Multistage Dividend Discount Model）</strong>という。本回では、次の2段階を考える。</p>
 <ul>
 <li>高成長段階：<span class="math inline">\(T\)</span>年後まで、配当が成長率<span class="math inline">\(g_1\)</span>で成長する。</li>
@@ -552,181 +368,94 @@ window.Quarto = {
 <p><u>まず<span class="math inline">\(T\)</span>年後の株価<span class="math inline">\(P_T\)</span>を求め、次に<span class="math inline">\(T\)</span>年後までの配当と<span class="math inline">\(P_T\)</span>を現在価値に割り引く。</u></p>
 <p><span class="math display">\[P_T=\frac{D_{T+1}}{k-g_2}\qquad(k&gt;g_2)\]</span></p>
 <p><span class="math display">\[P_0=\sum_{t=1}^{T}\frac{D_t}{(1+k)^t}+\frac{P_T}{(1+k)^T}\]</span></p>
-<section id="例3" class="level3 practice">
-<h3 class="anchored" data-anchor-id="例3">例3</h3>
-<p>企業Eの1年後の1株当たり予想配当は10円である。3年後までは年率20%、4年後以降は年率5%で成長する。要求収益率が10%のとき、理論株価を求めなさい。</p>
+<p><span class="math inline">\(P_T\)</span>を求めるには、翌年の配当<span class="math inline">\(D_{T+1}\)</span>が必要である。<span class="math inline">\(T+1\)</span>年後からは安定成長率<span class="math inline">\(g_2\)</span>を用いるため、<span class="math inline">\(T\)</span>年後の配当<span class="math inline">\(D_T\)</span>から次のように求める。</p>
+<p><span class="math display">\[D_{T+1}=D_T(1+g_2)\]</span></p>
+<p>ここで、<span class="math inline">\(D_T\)</span>は高成長段階の最終年の配当である。1年後の配当<span class="math inline">\(D_1\)</span>を出発点として、高成長率<span class="math inline">\(g_1\)</span>で<span class="math inline">\(T-1\)</span>回成長するため、</p>
+<p><span class="math display">\[D_T=D_1(1+g_1)^{T-1}\]</span></p>
+<p>となる。同様に、<span class="math inline">\(T\)</span>年後までの各年の配当は次の式で求める。</p>
+<p><span class="math display">\[D_t=D_1(1+g_1)^{t-1}\qquad(1\leq t\leq T)\]</span></p>
+<p><u><span class="math inline">\(D_T\)</span>までは高成長率<span class="math inline">\(g_1\)</span>、<span class="math inline">\(D_{T+1}\)</span>からは安定成長率<span class="math inline">\(g_2\)</span>を用いる。</u></p>
+<p>最後に、<span class="math inline">\(P_0\)</span>の第1項である高成長段階の配当の現在価値は、等比数列の和の公式を用いて表すことができる。各年の配当を代入し、<span class="math inline">\(D_1/(1+k)\)</span>をくくり出すと、</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{t=1}^{T}\frac{D_t}{(1+k)^t}
+&amp;=\frac{D_1}{1+k}
++\frac{D_1(1+g_1)}{(1+k)^2}
++\cdots+\frac{D_1(1+g_1)^{T-1}}{(1+k)^T}\\[6pt]
+&amp;=\frac{D_1}{1+k}\left\{
+1+\frac{1+g_1}{1+k}
++\cdots+\left(\frac{1+g_1}{1+k}\right)^{T-1}
+\right\}
+\end{aligned}
+\]</span></p>
+<p>となる。中かっこの中は、初項が1、公比が<span class="math inline">\((1+g_1)/(1+k)\)</span>、項数が<span class="math inline">\(T\)</span>の等比数列の和である。<span class="math inline">\(k\ne g_1\)</span>の場合、和の公式を用いて整理すると、</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{t=1}^{T}\frac{D_t}{(1+k)^t}
+&amp;=\frac{D_1}{1+k}\cdot
+\frac{1-\left(\dfrac{1+g_1}{1+k}\right)^T}
+{1-\dfrac{1+g_1}{1+k}}\\[6pt]
+&amp;=\frac{D_1}{k-g_1}
+\left\{1-\left(\frac{1+g_1}{1+k}\right)^T\right\}
+\end{aligned}
+\]</span></p>
+<p>が得られる。これと<span class="math inline">\(P_T=D_{T+1}/(k-g_2)\)</span>を<span class="math inline">\(P_0\)</span>の式に代入すれば、理論株価は次のように表せる。</p>
+<p><span class="math display">\[
+\begin{aligned}
+P_0
+&amp;=\frac{D_1}{k-g_1}
+\left\{1-\left(\frac{1+g_1}{1+k}\right)^T\right\}
++\frac{D_{T+1}}{(k-g_2)(1+k)^T}\\[6pt]
+&amp;=\frac{D_1}{k-g_1}
+\left\{1-\left(\frac{1+g_1}{1+k}\right)^T\right\}
++\frac{D_1(1+g_1)^{T-1}(1+g_2)}{(k-g_2)(1+k)^T}
+\end{aligned}
+\]</span></p>
 </section>
-<p>「2段階成長」シートを使う。</p>
+</section>
+<section id="練習1ゼロ成長モデル" class="level2">
+<h2 class="anchored" data-anchor-id="練習1ゼロ成長モデル">練習1：ゼロ成長モデル</h2>
+<!-- 第8回Beamer「練習1」問1の企業C・数値を使用。100期分の配当の現在価値の計算を追加。 -->
+<div class="practice">
+<p>企業Cは、1株当たり60円の配当を永久に支払うと予想される。投資家が8%の収益率を要求している場合、この株式の理論株価を求めなさい。</p>
+</div>
+<p>「練習1」シートを使う。題文を読み、C10:C12に条件の値を入力する。C12の配当成長率は0%である。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>セル</th>
 <th>条件</th>
-<th style="text-align: right;">入力済みの値</th>
+<th style="text-align: right;">入力する値</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>C10</td>
-<td>1年後の配当 <span class="math inline">\(D_1\)</span></td>
-<td style="text-align: right;">10円</td>
+<td>毎年の配当 <span class="math inline">\(D\)</span></td>
+<td style="text-align: right;">60円</td>
 </tr>
 <tr class="even">
 <td>C11</td>
 <td>要求収益率 <span class="math inline">\(k\)</span></td>
-<td style="text-align: right;">10%</td>
+<td style="text-align: right;">8%</td>
 </tr>
 <tr class="odd">
 <td>C12</td>
-<td>高成長率 <span class="math inline">\(g_1\)</span></td>
-<td style="text-align: right;">20%</td>
-</tr>
-<tr class="even">
-<td>C13</td>
-<td>高成長段階 <span class="math inline">\(T\)</span></td>
-<td style="text-align: right;">3年</td>
-</tr>
-<tr class="odd">
-<td>C14</td>
-<td>安定成長率 <span class="math inline">\(g_2\)</span></td>
-<td style="text-align: right;">5%</td>
+<td>配当成長率 <span class="math inline">\(g\)</span></td>
+<td style="text-align: right;">0%</td>
 </tr>
 </tbody>
 </table>
-<section id="各年の配当を求める" class="level3">
-<h3 class="anchored" data-anchor-id="各年の配当を求める">1. 各年の配当を求める</h3>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>セル</th>
-<th>求めるもの</th>
-<th>入力する数式</th>
-<th style="text-align: right;">結果</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>C18</td>
-<td><span class="math inline">\(D_1\)</span></td>
-<td><code>=$C$10</code></td>
-<td style="text-align: right;">10円</td>
-</tr>
-<tr class="even">
-<td>C19</td>
-<td><span class="math inline">\(D_2\)</span></td>
-<td><code>=C18*(1+$C$12)</code></td>
-<td style="text-align: right;">12円</td>
-</tr>
-<tr class="odd">
-<td>C20</td>
-<td><span class="math inline">\(D_3\)</span></td>
-<td><code>=C19*(1+$C$12)</code></td>
-<td style="text-align: right;">14.4円</td>
-</tr>
-<tr class="even">
-<td>C21</td>
-<td><span class="math inline">\(D_4\)</span></td>
-<td><code>=C20*(1+$C$14)</code></td>
-<td style="text-align: right;">15.12円</td>
-</tr>
-</tbody>
-</table>
-<p>1年後の配当10円は既に与えられている。20%の成長率をかけるのは2年後の配当からであり、4年後の配当には5%を用いる。</p>
-</section>
-<section id="年後の株価を求める" class="level3">
-<h3 class="anchored" data-anchor-id="年後の株価を求める">2. 3年後の株価を求める</h3>
-<p>4年後以降の配当は5%で成長するため、定率成長モデルを使う。E20に <code>=C21/($C$11-$C$14)</code> を入力する。</p>
-<p><span class="math display">\[P_3=\frac{15.12}{0.10-0.05}=302.4\text{円}\]</span></p>
-<p><u>302.4円は3年後の時点の価値であるため、現在の価値を求めるには3期間割り引く。</u></p>
-</section>
-<section id="現在価値を合計する" class="level3">
-<h3 class="anchored" data-anchor-id="現在価値を合計する">3. 現在価値を合計する</h3>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>セル</th>
-<th>求めるもの</th>
-<th>入力する数式</th>
-<th>コピー先</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>D18</td>
-<td>配当の現在価値</td>
-<td><code>=C18/(1+$C$11)^B18</code></td>
-<td>D20まで</td>
-</tr>
-<tr class="even">
-<td>F20</td>
-<td><span class="math inline">\(P_3\)</span>の現在価値</td>
-<td><code>=E20/(1+$C$11)^B20</code></td>
-<td>—</td>
-</tr>
-<tr class="odd">
-<td>C25</td>
-<td>理論株価</td>
-<td><code>=SUM(D18:D20,F20)</code></td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<p><span class="math display">\[P_0=\frac{10}{1.1}+\frac{12}{1.1^2}+\frac{14.4+302.4}{1.1^3}\approx257.0\text{円}\]</span></p>
-<p>4年後以降の配当は<span class="math inline">\(P_3\)</span>に含まれるため、<span class="math inline">\(D_4\)</span>の現在価値をさらに加える必要はない。</p>
-</section>
-<section id="npv関数で確認する" class="level3">
-<h3 class="anchored" data-anchor-id="npv関数で確認する">4. NPV関数で確認する</h3>
-<p>第4・5回で使った<strong>NPV関数</strong>で、1年後からのキャッシュ・フローを割り引く。</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>セル</th>
-<th>入力する数式</th>
-<th style="text-align: right;">結果</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>G18</td>
-<td><code>=C18</code></td>
-<td style="text-align: right;">10円</td>
-</tr>
-<tr class="even">
-<td>G19</td>
-<td><code>=C19</code></td>
-<td style="text-align: right;">12円</td>
-</tr>
-<tr class="odd">
-<td>G20</td>
-<td><code>=SUM(C20,E20)</code></td>
-<td style="text-align: right;">316.8円</td>
-</tr>
-<tr class="even">
-<td>C26</td>
-<td><code>=NPV(C11,G18:G20)</code></td>
-<td style="text-align: right;">約257.0円</td>
-</tr>
-</tbody>
-</table>
-<p>最終年のキャッシュ・フローは、配当と売却代金の合計である。<u>NPV関数の範囲には1年後からのキャッシュ・フローを入れ、現在の購入代金は入れない。</u> C25の現在価値の合計とC26の結果が一致することを確認する。</p>
-</section>
-</section>
-<section id="練習1理論株価と市場株価" class="level2">
-<h2 class="anchored" data-anchor-id="練習1理論株価と市場株価">練習1：理論株価と市場株価</h2>
-<!-- 第8回講義「練習1」。講義と同じ問題・数値を用いる。 -->
-<div class="practice">
-<p>問1　企業Cは、1株当たり60円の配当を永久に支払うと予想される。投資家が8%の収益率を要求している場合、この株式の理論株価を求めなさい。また、市場株価が700円のとき、この株式は割高か割安か答えなさい。</p>
-<p>問2　企業Dの1年後の1株当たり予想配当は40円であり、その後、年率3%で成長すると予想される。投資家が8%の収益率を要求している場合、この株式の理論株価を求めなさい。また、市場株価が850円のとき、この株式は割高か割安か答えなさい。</p>
-</div>
-<p>「練習1」シートを使う。C列が問1、D列が問2である。</p>
+<section id="公式と各年の現在価値から求める" class="level3">
+<h3 class="anchored" data-anchor-id="公式と各年の現在価値から求める">公式と各年の現在価値から求める</h3>
+<p>左の表（E10:G59）に1～50年目、右の表（I10:K59）に51～100年目が示されている。F列とJ列の配当を自分で入力する。</p>
 <ol type="1">
-<li>C16・D16に、それぞれの理論株価を求める。</li>
-<li>C17・D17に、「理論株価 − 市場株価」を求める。</li>
-<li>C18・D18に、割安・割高・一致のいずれかを表示する式を入力する。</li>
+<li>C17に、ゼロ成長モデルの公式<span class="math inline">\(D/k\)</span>で理論株価を求める。</li>
+<li>毎年の配当は一定である。F10:F59とJ10:J59に、C10を参照して各年の配当を入力する。</li>
+<li>G10:G59とK10:K59に、各年の配当の現在価値を1期ずつ求める。</li>
+<li>C18に、100年分の配当の現在価値を合計する。</li>
 </ol>
-<p><strong>IF関数</strong>は、条件に応じて返す値を変える関数である。</p>
-<pre class="text"><code>=IF(条件, 条件が成立する場合, 条件が成立しない場合)</code></pre>
-<p>文字列は <code>"割安"</code> のように半角の二重引用符で囲む。</p>
+<p><code>$C$10</code>のような<strong>絶対参照</strong>は、コピーしても参照先が動かない。</p>
 <details>
 <summary>
 計算後に確認：練習1の解答
@@ -736,55 +465,272 @@ window.Quarto = {
 <tr class="header">
 <th>セル</th>
 <th>入力する数式</th>
-<th style="text-align: right;">結果</th>
+<th>コピー先</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>C16</td>
+<td>C17</td>
 <td><code>=C10/C11</code></td>
-<td style="text-align: right;">750円</td>
+<td>—</td>
 </tr>
 <tr class="even">
-<td>D16</td>
-<td><code>=D10/(D11-D12)</code></td>
-<td style="text-align: right;">800円</td>
+<td>F10</td>
+<td><code>=$C$10</code></td>
+<td>F59まで</td>
 </tr>
 <tr class="odd">
-<td>C17</td>
-<td><code>=C16-C13</code></td>
-<td style="text-align: right;">50円</td>
+<td>J10</td>
+<td><code>=$C$10</code></td>
+<td>J59まで</td>
 </tr>
 <tr class="even">
-<td>D17</td>
-<td><code>=D16-D13</code></td>
-<td style="text-align: right;">−50円</td>
+<td>G10</td>
+<td><code>=F10/(1+$C$11)^E10</code></td>
+<td>G59まで</td>
+</tr>
+<tr class="odd">
+<td>K10</td>
+<td><code>=J10/(1+$C$11)^I10</code></td>
+<td>K59まで</td>
+</tr>
+<tr class="even">
+<td>C18</td>
+<td><code>=SUM(G10:G59,K10:K59)</code></td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
-<p>C18に次の式を入力し、D18まで右にコピーする。</p>
-<pre class="text"><code>=IF(C16&gt;C13,"割安",IF(C16&lt;C13,"割高","一致"))</code></pre>
-<p><span class="math display">\[P_0^{\mathrm{C}}=\frac{60}{0.08}=750\text{円},\qquad P_0^{\mathrm{D}}=\frac{40}{0.08-0.03}=800\text{円}\]</span></p>
-<p>企業Cは理論株価750円が市場株価700円を上回るため、割安である。企業Dは理論株価800円が市場株価850円を下回るため、割高である。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>計算方法</th>
+<th style="text-align: right;">結果（円）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>公式 <span class="math inline">\(D/k\)</span></td>
+<td style="text-align: right;">750.00</td>
+</tr>
+<tr class="even">
+<td>100年分の配当の現在価値の合計</td>
+<td style="text-align: right;">749.66</td>
+</tr>
+</tbody>
+</table>
 </details>
 </section>
-<section id="練習22段階成長モデル" class="level2">
-<h2 class="anchored" data-anchor-id="練習22段階成長モデル">練習2：2段階成長モデル</h2>
-<!-- 第8回講義「練習2」。講義と同じ問題・数値を用いる。 -->
+</section>
+<section id="練習2定率成長モデル" class="level2">
+<h2 class="anchored" data-anchor-id="練習2定率成長モデル">練習2：定率成長モデル</h2>
+<!-- 第8回Beamer「練習1」問2の企業D・数値を使用。150期分の配当の現在価値の計算を追加。 -->
 <div class="practice">
-<p>企業Fの1年後の1株当たり予想配当は20円である。配当は、2年後までは年率10%で成長し、3年後以降は年率4%で成長すると予想される。投資家が9%の収益率を要求している場合、この株式の理論株価を求めなさい。小数第1位まで求めなさい。</p>
+<p>企業Dの1年後の1株当たり予想配当は40円であり、その後、年率3%で成長すると予想される。投資家が8%の収益率を要求している場合、この株式の理論株価を求めなさい。</p>
 </div>
-<p>「練習2」シートを使う。C10:C14に条件が入っている。</p>
+<p>「練習2」シートを使う。題文を読み、C10に1年後の配当40円、C11に要求収益率8%、C12に成長率3%を入力する。左の表（E10:G59）に1～50年目、中央の表（I10:K59）に51～100年目、右の表（M10:O59）に101～150年目が示されている。F列・J列・N列の配当を自分で計算する。</p>
+<section id="公式と各年の現在価値から求める-1" class="level3">
+<h3 class="anchored" data-anchor-id="公式と各年の現在価値から求める-1">公式と各年の現在価値から求める</h3>
 <ol type="1">
-<li>C18:C20に、1～3年後の配当を求める。</li>
-<li>E19に、2年後の株価<span class="math inline">\(P_2\)</span>を求める。</li>
-<li>D18:D19に配当の現在価値、F19に<span class="math inline">\(P_2\)</span>の現在価値を求める。</li>
-<li>C25に現在価値の合計、C26にNPV関数による理論株価を求める。NPV関数で使うキャッシュ・フローはG18:G19に計算する。</li>
+<li>C17に、定率成長モデルの公式<span class="math inline">\(D_1/(k-g)\)</span>で理論株価を求める。</li>
+<li><span class="math inline">\(D_t=D_1(1+g)^{t-1}\)</span>を用いて、F10:F59・J10:J59・N10:N59に各年の配当を求める。</li>
+<li>G10:G59・K10:K59・O10:O59に、各年の配当の現在価値を1期ずつ求める。</li>
+<li>C18に、150年分の配当の現在価値を合計する。</li>
 </ol>
+<p><u>40円は1年後の配当である。最初に成長率をかけるのは2年後の配当からである。</u></p>
 <details>
 <summary>
 計算後に確認：練習2の解答
 </summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C17</td>
+<td><code>=C10/(C11-C12)</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>F10</td>
+<td><code>=$C$10*(1+$C$12)^(E10-1)</code></td>
+<td>F59まで</td>
+</tr>
+<tr class="odd">
+<td>J10</td>
+<td><code>=$C$10*(1+$C$12)^(I10-1)</code></td>
+<td>J59まで</td>
+</tr>
+<tr class="even">
+<td>N10</td>
+<td><code>=$C$10*(1+$C$12)^(M10-1)</code></td>
+<td>N59まで</td>
+</tr>
+<tr class="odd">
+<td>G10</td>
+<td><code>=F10/(1+$C$11)^E10</code></td>
+<td>G59まで</td>
+</tr>
+<tr class="even">
+<td>K10</td>
+<td><code>=J10/(1+$C$11)^I10</code></td>
+<td>K59まで</td>
+</tr>
+<tr class="odd">
+<td>O10</td>
+<td><code>=N10/(1+$C$11)^M10</code></td>
+<td>O59まで</td>
+</tr>
+<tr class="even">
+<td>C18</td>
+<td><code>=SUM(G10:G59,K10:K59,O10:O59)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>計算方法</th>
+<th style="text-align: right;">結果（円）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>公式 <span class="math inline">\(D_1/(k-g)\)</span></td>
+<td style="text-align: right;">800.00</td>
+</tr>
+<tr class="even">
+<td>150年分の配当の現在価値の合計</td>
+<td style="text-align: right;">799.35</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+</section>
+<section id="練習32段階成長モデル" class="level2">
+<h2 class="anchored" data-anchor-id="練習32段階成長モデル">練習3：2段階成長モデル</h2>
+<!-- 第8回Beamer「練習2」。配当を150期まで計算する表を追加。 -->
+<div class="practice">
+<p>企業Fの1年後の1株当たり予想配当は20円である。配当は、10年後までは年率10%で成長し、11年後以降は年率4%で成長すると予想される。投資家が9%の収益率を要求している場合、この株式の理論株価を求めなさい。小数第1位まで求めなさい。</p>
+</div>
+<p>「練習3」シートを使う。題文を読み、C10に1年後の配当20円、C11に要求収益率9%、C12に高成長率10%、C13に高成長段階の年数10、C14に安定成長率4%を入力する。</p>
+<section id="配当と現在価値を150年目まで求める" class="level3">
+<h3 class="anchored" data-anchor-id="配当と現在価値を150年目まで求める">配当と現在価値を150年目まで求める</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>表</th>
+<th>年</th>
+<th>配当を計算する範囲</th>
+<th>PVを計算する範囲</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>左</td>
+<td>1～50年目（E列）</td>
+<td>F10:F59</td>
+<td>G10:G59</td>
+</tr>
+<tr class="even">
+<td>中央</td>
+<td>51～100年目（I列）</td>
+<td>J10:J59</td>
+<td>K10:K59</td>
+</tr>
+<tr class="odd">
+<td>右</td>
+<td>101～150年目（M列）</td>
+<td>N10:N59</td>
+<td>O10:O59</td>
+</tr>
+</tbody>
+</table>
+<ol type="1">
+<li>1年後の配当は20円である。2～10年後の配当には10%、11年後以降の配当には4%の成長率を用いる。</li>
+<li>各年の配当を要求収益率9%で割り引き、現在価値を求める。</li>
+<li>C21に、3つの表のPVを合計して150年分の配当の現在価値を求める。</li>
+<li>C17に11年後の配当<span class="math inline">\(D_{11}\)</span>、C18に10年後の株価<span class="math inline">\(P_{10}\)</span>、C20に現在の理論株価を求める。</li>
+</ol>
+<details>
+<summary>
+計算後に確認：練習3の解答
+</summary>
+<p>2～10年目には高成長率のC12を参照し、11年目からは安定成長率のC14へ手動で切り替える。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F10</td>
+<td><code>=$C$10</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>F11</td>
+<td><code>=F10*(1+$C$12)</code></td>
+<td>F19まで</td>
+</tr>
+<tr class="odd">
+<td>F20</td>
+<td><code>=F19*(1+$C$14)</code></td>
+<td>F59まで</td>
+</tr>
+<tr class="even">
+<td>J10</td>
+<td><code>=F59*(1+$C$14)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>J11</td>
+<td><code>=J10*(1+$C$14)</code></td>
+<td>J59まで</td>
+</tr>
+<tr class="even">
+<td>N10</td>
+<td><code>=J59*(1+$C$14)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>N11</td>
+<td><code>=N10*(1+$C$14)</code></td>
+<td>N59まで</td>
+</tr>
+<tr class="even">
+<td>G10</td>
+<td><code>=F10/(1+$C$11)^E10</code></td>
+<td>G59まで</td>
+</tr>
+<tr class="odd">
+<td>K10</td>
+<td><code>=J10/(1+$C$11)^I10</code></td>
+<td>K59まで</td>
+</tr>
+<tr class="even">
+<td>O10</td>
+<td><code>=N10/(1+$C$11)^M10</code></td>
+<td>O59まで</td>
+</tr>
+<tr class="odd">
+<td>C21</td>
+<td><code>=SUM(G10:G59,K10:K59,O10:O59)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>表が切り替わる51年目と101年目の配当は、前の表の最終年の配当を参照する。</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -795,83 +741,81 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td>C18</td>
-<td><code>=$C$10</code></td>
-<td style="text-align: right;">20円</td>
+<td>C17</td>
+<td><code>=F20</code></td>
+<td style="text-align: right;">約49.05円</td>
 </tr>
 <tr class="even">
-<td>C19</td>
-<td><code>=C18*(1+$C$12)</code></td>
-<td style="text-align: right;">22円</td>
+<td>C18</td>
+<td><code>=C17/(C11-C14)</code></td>
+<td style="text-align: right;">約980.91円</td>
 </tr>
 <tr class="odd">
 <td>C20</td>
-<td><code>=C19*(1+$C$14)</code></td>
-<td style="text-align: right;">22.88円</td>
+<td><code>=SUM(G10:G19)+C18/(1+C11)^C13</code></td>
+<td style="text-align: right;">約605.6円</td>
 </tr>
 <tr class="even">
-<td>E19</td>
-<td><code>=C20/($C$11-$C$14)</code></td>
-<td style="text-align: right;">457.60円</td>
-</tr>
-<tr class="odd">
-<td>D18</td>
-<td><code>=C18/(1+$C$11)^B18</code></td>
-<td style="text-align: right;">約18.35円</td>
-</tr>
-<tr class="even">
-<td>D19</td>
-<td><code>=C19/(1+$C$11)^B19</code></td>
-<td style="text-align: right;">約18.52円</td>
-</tr>
-<tr class="odd">
-<td>F19</td>
-<td><code>=E19/(1+$C$11)^B19</code></td>
-<td style="text-align: right;">約385.15円</td>
-</tr>
-<tr class="even">
-<td>C25</td>
-<td><code>=SUM(D18:D19,F19)</code></td>
-<td style="text-align: right;">約422.0円</td>
-</tr>
-<tr class="odd">
-<td>G18</td>
-<td><code>=C18</code></td>
-<td style="text-align: right;">20円</td>
-</tr>
-<tr class="even">
-<td>G19</td>
-<td><code>=SUM(C19,E19)</code></td>
-<td style="text-align: right;">479.60円</td>
-</tr>
-<tr class="odd">
-<td>C26</td>
-<td><code>=NPV(C11,G18:G19)</code></td>
-<td style="text-align: right;">約422.0円</td>
+<td>C21</td>
+<td><code>=SUM(G10:G59,K10:K59,O10:O59)</code></td>
+<td style="text-align: right;">約605.0円</td>
 </tr>
 </tbody>
 </table>
-<p><span class="math display">\[P_2=\frac{22.88}{0.09-0.04}=457.6\text{円}\]</span></p>
-<p><span class="math display">\[P_0=\frac{20}{1.09}+\frac{22+457.6}{1.09^2}\approx422.0\text{円}\]</span></p>
-<p><u><span class="math inline">\(P_2\)</span>は3年後以降の配当を2年後の時点で評価したものである。</u> 2年後の配当22円とともに2期間割り引く。</p>
+<p>本問では<span class="math inline">\(T=10\)</span>である。高成長段階の最終年の配当と、その翌年の配当は、</p>
+<p><span class="math display">\[D_{10}=D_1(1+g_1)^9=20\times1.1^9\approx47.16\text{円}\]</span></p>
+<p><span class="math display">\[D_{11}=D_{10}(1+g_2)=20\times1.1^9\times1.04\approx49.05\text{円}\]</span></p>
+<p>となる。<span class="math inline">\(D_{11}\)</span>を用いて、10年後の株価を求める。</p>
+<p><span class="math display">\[P_{10}=\frac{D_{11}}{k-g_2}
+=\frac{20\times1.1^9\times1.04}{0.09-0.04}
+\approx980.91\text{円}\]</span></p>
+<p><span class="math display">\[P_0=\sum_{t=1}^{10}\frac{20(1.1)^{t-1}}{1.09^t}
++\frac{P_{10}}{1.09^{10}}
+\approx605.6\text{円}\]</span></p>
+<p><u><span class="math inline">\(P_{10}\)</span>は11年後以降の配当を10年後の時点で評価したものである。</u> 10年後までの配当の現在価値と、<span class="math inline">\(P_{10}\)</span>を10期間割り引いた価値を合計する。</p>
 </details>
 </section>
-<section id="振り返り" class="level2">
-<h2 class="anchored" data-anchor-id="振り返り">振り返り</h2>
-<div class="chapter-summary">
-<ul>
-<li>株式投資の収益は、配当と売却による値上がり益・値下がり損からなる。</li>
-<li>DDMでは、将来の配当の期待値を現在価値に割り引いて理論株価を求める。</li>
-<li>ゼロ成長モデルは<span class="math inline">\(P_0=D/k\)</span>、定率成長モデルは<span class="math inline">\(P_0=D_1/(k-g)\)</span>である。</li>
-<li>2段階成長モデルでは、高成長段階の配当と、その最終年の株価を現在価値に割り引く。</li>
-</ul>
-</div>
-<p>計算後に、次の点を自分の言葉で説明する。</p>
-<ol type="1">
-<li>定率成長モデルの分子に、どの時点の配当を使うか。</li>
-<li>例3の<span class="math inline">\(P_3=302.4\)</span>円を、そのまま現在の理論株価に加えられないのはなぜか。</li>
-<li>理論株価が市場株価より高いとき、割安と評価するのはなぜか。</li>
-</ol>
+</section>
+<section id="授業内課題" class="level2 homework">
+<h2 class="homework anchored" data-anchor-id="授業内課題">授業内課題</h2>
+<p>第5～8回の債券分析・株式分析について、次のExcelファイルの<strong>練習1～5</strong>に取り組みなさい。各シートの題文を読み、条件の値と計算式を黄色のセルに入力する。</p>
+<p><a href="files/第8回授業外課題.xlsx" class="btn btn-primary" download="第8回授業外課題.xlsx">課題用Excelファイルをダウンロード</a></p>
+<p>提出するファイル：<strong><code>学籍番号_氏名_第8回授業外課題.xlsx</code></strong></p>
+<section id="提出方法締切" class="level3 homework-notes">
+<h3 class="anchored" data-anchor-id="提出方法締切">提出方法・締切</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>指示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>提出先</td>
+<td><strong>LETUS</strong>の「第８回授業外課題（提出）」</td>
+</tr>
+<tr class="even">
+<td>提出物</td>
+<td>練習1～5を解答したExcelファイル（<code>.xlsx</code>形式）</td>
+</tr>
+<tr class="odd">
+<td>ファイル名</td>
+<td><strong><code>学籍番号_氏名_第8回授業外課題.xlsx</code></strong><br>例：<code>1234567_山田太郎_第8回授業外課題.xlsx</code></td>
+</tr>
+<tr class="even">
+<td>締切</td>
+<td>本日（16日）16:10まで</td>
+</tr>
+</tbody>
+</table>
+<p>学籍番号と氏名は自分のものに置き換え、区切りには半角のアンダースコア（<code>_</code>）を用いる。解答後に、指定されたファイル名で保存する。</p>
+<p>計算には数式を用い、途中の計算では丸めない。金額は小数第2位、デュレーションは小数第4位まで表示する。保存したExcelファイルをLETUSにアップロードし、提出操作を完了する。</p>
+</section>
 
 
 </section>
