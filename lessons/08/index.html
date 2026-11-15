@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第8回：株式 – ファイナンス入門演習</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/07/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37294f0e61b532b0f7ebd5ccc0471b30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ada970402ac7522bda4dfe1cb552fea6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="lesson.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/08/index.html">第8回：株式</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ファイナンス入門演習</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第1回：Excelの基本操作</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第2回：お金の時間価値 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第3回：お金の時間価値 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第4回：投資の意思決定</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第5回：債券 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/06/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第6回：債券 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/07/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第7回：休講</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/08/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">第8回：株式</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#到達目標" id="toc-到達目標" class="nav-link active" data-scroll-target="#到達目標">到達目標</a></li>
+  <li><a href="#株式の基礎知識" id="toc-株式の基礎知識" class="nav-link" data-scroll-target="#株式の基礎知識">株式の基礎知識</a>
+  <ul class="collapse">
+  <li><a href="#株主の権利" id="toc-株主の権利" class="nav-link" data-scroll-target="#株主の権利">株主の権利</a></li>
+  <li><a href="#株式と債券の違い" id="toc-株式と債券の違い" class="nav-link" data-scroll-target="#株式と債券の違い">株式と債券の違い</a></li>
+  </ul></li>
+  <li><a href="#株式投資の収益" id="toc-株式投資の収益" class="nav-link" data-scroll-target="#株式投資の収益">株式投資の収益</a></li>
+  <li><a href="#配当割引モデル" id="toc-配当割引モデル" class="nav-link" data-scroll-target="#配当割引モデル">配当割引モデル</a></li>
+  <li><a href="#例1例2ゼロ成長と定率成長" id="toc-例1例2ゼロ成長と定率成長" class="nav-link" data-scroll-target="#例1例2ゼロ成長と定率成長">例1・例2：ゼロ成長と定率成長</a>
+  <ul class="collapse">
+  <li><a href="#ゼロ成長モデル" id="toc-ゼロ成長モデル" class="nav-link" data-scroll-target="#ゼロ成長モデル">ゼロ成長モデル</a></li>
+  <li><a href="#例1" id="toc-例1" class="nav-link" data-scroll-target="#例1">例1</a></li>
+  <li><a href="#定率成長モデル" id="toc-定率成長モデル" class="nav-link" data-scroll-target="#定率成長モデル">定率成長モデル</a></li>
+  <li><a href="#例2" id="toc-例2" class="nav-link" data-scroll-target="#例2">例2</a></li>
+  <li><a href="#配当と現在価値の推移" id="toc-配当と現在価値の推移" class="nav-link" data-scroll-target="#配当と現在価値の推移">配当と現在価値の推移</a></li>
+  </ul></li>
+  <li><a href="#例32段階成長モデル" id="toc-例32段階成長モデル" class="nav-link" data-scroll-target="#例32段階成長モデル">例3：2段階成長モデル</a>
+  <ul class="collapse">
+  <li><a href="#例3" id="toc-例3" class="nav-link" data-scroll-target="#例3">例3</a></li>
+  <li><a href="#各年の配当を求める" id="toc-各年の配当を求める" class="nav-link" data-scroll-target="#各年の配当を求める">1. 各年の配当を求める</a></li>
+  <li><a href="#年後の株価を求める" id="toc-年後の株価を求める" class="nav-link" data-scroll-target="#年後の株価を求める">2. 3年後の株価を求める</a></li>
+  <li><a href="#現在価値を合計する" id="toc-現在価値を合計する" class="nav-link" data-scroll-target="#現在価値を合計する">3. 現在価値を合計する</a></li>
+  <li><a href="#npv関数で確認する" id="toc-npv関数で確認する" class="nav-link" data-scroll-target="#npv関数で確認する">4. NPV関数で確認する</a></li>
+  </ul></li>
+  <li><a href="#練習1理論株価と市場株価" id="toc-練習1理論株価と市場株価" class="nav-link" data-scroll-target="#練習1理論株価と市場株価">練習1：理論株価と市場株価</a></li>
+  <li><a href="#練習22段階成長モデル" id="toc-練習22段階成長モデル" class="nav-link" data-scroll-target="#練習22段階成長モデル">練習2：2段階成長モデル</a></li>
+  <li><a href="#振り返り" id="toc-振り返り" class="nav-link" data-scroll-target="#振り返り">振り返り</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">第8回：株式</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="files/ファイナンス入門演習_第8回.xlsx" class="btn btn-primary" download="ファイナンス入門演習_第8回.xlsx">ファイナンス入門演習_第8回.xlsxをダウンロード</a></p>
+<p>Excelファイルを開き、黄色のセルに数式を入力する。青字の数値は問題の条件である。金額はすべて1株当たり・円で示す。途中では丸めず、セルの表示形式で小数点以下の桁数を調整する。</p>
+<section id="到達目標" class="level2">
+<h2 class="anchored" data-anchor-id="到達目標">到達目標</h2>
+<ul>
+<li>株主の権利と、株式・債券の違いを説明できる。</li>
+<li>配当と売却価格から、株式投資の収益を計算できる。</li>
+<li>ゼロ成長・定率成長・2段階成長の各モデルで理論株価を求め、市場株価と比較できる。</li>
+</ul>
+</section>
+<section id="株式の基礎知識" class="level2">
+<h2 class="anchored" data-anchor-id="株式の基礎知識">株式の基礎知識</h2>
+<p><strong>株式（Stock）</strong>とは、<u>株式会社の株主としての地位を表すもの</u>である。株式会社に出資する会社の所有者を<strong>株主（Shareholder）</strong>という。</p>
+<section id="株主の権利" class="level3">
+<h3 class="anchored" data-anchor-id="株主の権利">株主の権利</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>権利</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>議決権（Voting Right）</td>
+<td>株主総会で、取締役の選任や重要な決議事項について議決権を行使できる。</td>
+</tr>
+<tr class="even">
+<td>残余財産請求権（Residual Claim）</td>
+<td>会社の清算時に、すべての債権者への支払いが終わった後、残余財産があれば分配を受ける。</td>
+</tr>
+<tr class="odd">
+<td>配当を受け取る権利</td>
+<td>会社が得た利益の一部を、保有株式数に応じて配当として受け取る。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>配当（Dividend）</strong>とは、会社が得た利益の一部を株主に還元する現金である。1株当たりの金額を<strong>1株当たり配当（Dividend Per Share：DPS）</strong>という。</p>
+<p><u>配当の額は企業の業績や経営方針によって左右され、確約されていない。</u> 増配・減配のほか、配当を行わない無配の場合もある。</p>
+</section>
+<section id="株式と債券の違い" class="level3">
+<h3 class="anchored" data-anchor-id="株式と債券の違い">株式と債券の違い</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>債券（固定利付社債）</th>
+<th>株式（普通株）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>投資家の立場</td>
+<td>債権者</td>
+<td>株主（所有者）</td>
+</tr>
+<tr class="even">
+<td>満期・返済の約束</td>
+<td>あり</td>
+<td>なし</td>
+</tr>
+<tr class="odd">
+<td>保有中の受取り</td>
+<td>約束された利息</td>
+<td>配当（額は不確実）</td>
+</tr>
+<tr class="even">
+<td>資金の分配</td>
+<td>優先</td>
+<td>劣後</td>
+</tr>
+<tr class="odd">
+<td>経営への参加</td>
+<td>なし</td>
+<td>議決権あり</td>
+</tr>
+</tbody>
+</table>
+<p>株主は原則として出資金の返還を求めることはできない。<u>株式を他人に譲渡することで、投資資金を回収できる。</u></p>
+</section>
+</section>
+<section id="株式投資の収益" class="level2">
+<h2 class="anchored" data-anchor-id="株式投資の収益">株式投資の収益</h2>
+<p>株式投資の収益は、<strong>インカムゲイン（Income Gain）</strong>である配当収入と、<strong>キャピタルゲイン（Capital Gain）</strong>である値上がり益からなる。売却価格が購入価格を下回る場合は、<strong>キャピタルロス（Capital Loss）</strong>となる。</p>
+<p>「株式投資の収益」シートを使う。講義と同じく、1株1,000円で購入し、配当30円を受け取り、1,100円で売却した場合を計算する。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>条件</th>
+<th style="text-align: right;">入力済みの値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C10</td>
+<td>購入価格</td>
+<td style="text-align: right;">1,000円</td>
+</tr>
+<tr class="even">
+<td>C11</td>
+<td>保有中の配当</td>
+<td style="text-align: right;">30円</td>
+</tr>
+<tr class="odd">
+<td>C12</td>
+<td>売却価格</td>
+<td style="text-align: right;">1,100円</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>求めるもの</th>
+<th>入力する数式</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C16</td>
+<td>インカムゲイン</td>
+<td><code>=C11</code></td>
+<td style="text-align: right;">30円</td>
+</tr>
+<tr class="even">
+<td>C17</td>
+<td>キャピタルゲイン</td>
+<td><code>=C12-C10</code></td>
+<td style="text-align: right;">100円</td>
+</tr>
+<tr class="odd">
+<td>C18</td>
+<td>収益の合計</td>
+<td><code>=SUM(C16:C17)</code></td>
+<td style="text-align: right;">130円</td>
+</tr>
+</tbody>
+</table>
+<p>C12を900円に変えると、キャピタルゲインは−100円、収益の合計は−70円となる。配当があっても、収益全体がマイナスになる場合がある。確認後はC12を1,100円に戻す。</p>
+</section>
+<section id="配当割引モデル" class="level2">
+<h2 class="anchored" data-anchor-id="配当割引モデル">配当割引モデル</h2>
+<p><u>株主に帰属する部分の価値を求めること</u>を<strong>株式価値評価（Equity Valuation）</strong>という。その1株当たりに相当する価格が<strong>理論株価</strong>である。</p>
+<p>株主が企業から受け取るキャッシュ・フローは配当である。1株を現在購入し、<span class="math inline">\(T\)</span>年後に売却する場合、保有期間中の配当と売却代金の現在価値を合計する。</p>
+<p><span class="math display">\[P_0=\sum_{t=1}^{T}\frac{D_t}{(1+k)^t}+\frac{P_T}{(1+k)^T}\]</span></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>記号</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(P_0\)</span></td>
+<td>現在の理論株価</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(D_t\)</span></td>
+<td><span class="math inline">\(t\)</span>年後の1株当たり配当の期待値</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(P_T\)</span></td>
+<td><span class="math inline">\(T\)</span>年後の株価の期待値</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(k\)</span></td>
+<td>要求収益率（割引率）</td>
+</tr>
+</tbody>
+</table>
+<p>配当は各年末に受け取る。<strong>要求収益率（Required Rate of Return）</strong>とは、投資家がその株式に投資するに当たって要求する収益率である。企業側からは<strong>株主資本コスト（Cost of Equity）</strong>とも呼ばれる。</p>
+<p>将来の株価も、その後の配当の現在価値として考える。この関係を繰り返すと、<strong>配当割引モデル（Dividend Discount Model：DDM）</strong>が得られる。</p>
+<p><span class="math display">\[P_0=\sum_{t=1}^{\infty}\frac{D_t}{(1+k)^t}\]</span></p>
+<p><u>理論株価は、将来得られる配当の期待値を、要求収益率で割り引いた現在価値の合計である。</u></p>
+<p>理論株価と市場株価を比較し、理論株価が市場株価を上回れば<strong>割安</strong>、下回れば<strong>割高</strong>と評価する。</p>
+</section>
+<section id="例1例2ゼロ成長と定率成長" class="level2">
+<h2 class="anchored" data-anchor-id="例1例2ゼロ成長と定率成長">例1・例2：ゼロ成長と定率成長</h2>
+<p>「ゼロ・定率成長」シートを使う。</p>
+<section id="ゼロ成長モデル" class="level3">
+<h3 class="anchored" data-anchor-id="ゼロ成長モデル">ゼロ成長モデル</h3>
+<p>毎期の1株当たり配当<span class="math inline">\(D\)</span>が一定であると仮定するモデルを、<strong>ゼロ成長モデル（Zero-Growth Model）</strong>という。</p>
+<p><span class="math display">\[P_0=\frac{D}{k}\]</span></p>
+</section>
+<section id="例1" class="level3 practice">
+<h3 class="anchored" data-anchor-id="例1">例1</h3>
+<p>企業Aは、1株当たり50円の配当を永久に支払う。要求収益率が10%のとき、理論株価を求めなさい。</p>
+</section>
+<p>C10に配当50円、C11に要求収益率10%が入っている。C16に <code>=C10/C11</code> を入力する。</p>
+<p><span class="math display">\[P_0=\frac{50}{0.10}=500\text{円}\]</span></p>
+<section id="定率成長モデル" class="level3">
+<h3 class="anchored" data-anchor-id="定率成長モデル">定率成長モデル</h3>
+<p>配当が一定の成長率<span class="math inline">\(g\)</span>で成長すると仮定するモデルを、<strong>定率成長モデル（Constant-Growth Model）</strong>という。ゴードン・モデルとも呼ばれる。</p>
+<p><span class="math display">\[D_t=D_1(1+g)^{t-1}\]</span></p>
+<p><span class="math display">\[P_0=\frac{D_1}{k-g}\qquad(k&gt;g)\]</span></p>
+<p><u>分子は、1年後の予想配当<span class="math inline">\(D_1\)</span>である。</u> また、将来の配当の現在価値の合計が有限になるためには、<span class="math inline">\(k&gt;g\)</span>が必要である。</p>
+</section>
+<section id="例2" class="level3 practice">
+<h3 class="anchored" data-anchor-id="例2">例2</h3>
+<p>企業Bの1年後の1株当たり配当は50円であり、その後は年率5%で成長する。要求収益率が10%のとき、理論株価を求めなさい。</p>
+</section>
+<p>D10に1年後の配当50円、D11に要求収益率10%、D12に成長率5%が入っている。D16に <code>=D10/(D11-D12)</code> を入力する。</p>
+<p><span class="math display">\[P_0=\frac{50}{0.10-0.05}=1{,}000\text{円}\]</span></p>
+<section id="配当と現在価値の推移" class="level3">
+<h3 class="anchored" data-anchor-id="配当と現在価値の推移">配当と現在価値の推移</h3>
+<p>各年の配当を計算し、成長の有無による違いを確認する。B21:B30には1～10年目が入っている。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>求めるもの</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C21</td>
+<td>企業Aの配当</td>
+<td><code>=$C$10</code></td>
+<td>C30まで</td>
+</tr>
+<tr class="even">
+<td>D21</td>
+<td>企業Bの配当</td>
+<td><code>=$D$10*(1+$D$12)^(B21-1)</code></td>
+<td>D30まで</td>
+</tr>
+<tr class="odd">
+<td>E21</td>
+<td>企業Aの配当の現在価値</td>
+<td><code>=C21/(1+$C$11)^B21</code></td>
+<td>E30まで</td>
+</tr>
+<tr class="even">
+<td>F21</td>
+<td>企業Bの配当の現在価値</td>
+<td><code>=D21/(1+$D$11)^B21</code></td>
+<td>F30まで</td>
+</tr>
+</tbody>
+</table>
+<p><code>$C$10</code>のような<strong>絶対参照</strong>は、コピーしても参照先が動かない。<code>B21</code>のような<strong>相対参照</strong>は、下にコピーすると<code>B22</code>、<code>B23</code>と変化する。</p>
+<p>B20:D30を選択し、［挿入］から折れ線グラフを作成する。横軸を年、縦軸を1株当たり配当（円）とし、表の下に配置する。企業Aの配当は50円で一定であり、企業Bの配当は増加していく。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>年</th>
+<th style="text-align: right;">企業Aの配当</th>
+<th style="text-align: right;">企業Bの配当</th>
+<th style="text-align: right;">企業Aの配当のPV</th>
+<th style="text-align: right;">企業Bの配当のPV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">45.45</td>
+<td style="text-align: right;">45.45</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">55.13</td>
+<td style="text-align: right;">37.57</td>
+<td style="text-align: right;">41.42</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td style="text-align: right;">50.00</td>
+<td style="text-align: right;">77.57</td>
+<td style="text-align: right;">19.28</td>
+<td style="text-align: right;">29.91</td>
+</tr>
+</tbody>
+</table>
+<p><u>理論株価には、表に表示した10年間だけでなく、11年目以降の配当も含まれる。</u></p>
+<p>D12を0%に変えると、企業Bの理論株価も500円となる。定率成長モデルで<span class="math inline">\(g=0\)</span>とすると、ゼロ成長モデルと一致する。確認後はD12を5%に戻す。</p>
+</section>
+</section>
+<section id="例32段階成長モデル" class="level2">
+<h2 class="anchored" data-anchor-id="例32段階成長モデル">例3：2段階成長モデル</h2>
+<p>企業の成長段階に応じて、配当成長率が変化すると考えるモデルを、<strong>多段階配当割引モデル（Multistage Dividend Discount Model）</strong>という。本回では、次の2段階を考える。</p>
+<ul>
+<li>高成長段階：<span class="math inline">\(T\)</span>年後まで、配当が成長率<span class="math inline">\(g_1\)</span>で成長する。</li>
+<li>安定成長段階：<span class="math inline">\(T+1\)</span>年後以降、配当が成長率<span class="math inline">\(g_2\)</span>で成長する。</li>
+</ul>
+<p><u>まず<span class="math inline">\(T\)</span>年後の株価<span class="math inline">\(P_T\)</span>を求め、次に<span class="math inline">\(T\)</span>年後までの配当と<span class="math inline">\(P_T\)</span>を現在価値に割り引く。</u></p>
+<p><span class="math display">\[P_T=\frac{D_{T+1}}{k-g_2}\qquad(k&gt;g_2)\]</span></p>
+<p><span class="math display">\[P_0=\sum_{t=1}^{T}\frac{D_t}{(1+k)^t}+\frac{P_T}{(1+k)^T}\]</span></p>
+<section id="例3" class="level3 practice">
+<h3 class="anchored" data-anchor-id="例3">例3</h3>
+<p>企業Eの1年後の1株当たり予想配当は10円である。3年後までは年率20%、4年後以降は年率5%で成長する。要求収益率が10%のとき、理論株価を求めなさい。</p>
+</section>
+<p>「2段階成長」シートを使う。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>条件</th>
+<th style="text-align: right;">入力済みの値</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C10</td>
+<td>1年後の配当 <span class="math inline">\(D_1\)</span></td>
+<td style="text-align: right;">10円</td>
+</tr>
+<tr class="even">
+<td>C11</td>
+<td>要求収益率 <span class="math inline">\(k\)</span></td>
+<td style="text-align: right;">10%</td>
+</tr>
+<tr class="odd">
+<td>C12</td>
+<td>高成長率 <span class="math inline">\(g_1\)</span></td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="even">
+<td>C13</td>
+<td>高成長段階 <span class="math inline">\(T\)</span></td>
+<td style="text-align: right;">3年</td>
+</tr>
+<tr class="odd">
+<td>C14</td>
+<td>安定成長率 <span class="math inline">\(g_2\)</span></td>
+<td style="text-align: right;">5%</td>
+</tr>
+</tbody>
+</table>
+<section id="各年の配当を求める" class="level3">
+<h3 class="anchored" data-anchor-id="各年の配当を求める">1. 各年の配当を求める</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>求めるもの</th>
+<th>入力する数式</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C18</td>
+<td><span class="math inline">\(D_1\)</span></td>
+<td><code>=$C$10</code></td>
+<td style="text-align: right;">10円</td>
+</tr>
+<tr class="even">
+<td>C19</td>
+<td><span class="math inline">\(D_2\)</span></td>
+<td><code>=C18*(1+$C$12)</code></td>
+<td style="text-align: right;">12円</td>
+</tr>
+<tr class="odd">
+<td>C20</td>
+<td><span class="math inline">\(D_3\)</span></td>
+<td><code>=C19*(1+$C$12)</code></td>
+<td style="text-align: right;">14.4円</td>
+</tr>
+<tr class="even">
+<td>C21</td>
+<td><span class="math inline">\(D_4\)</span></td>
+<td><code>=C20*(1+$C$14)</code></td>
+<td style="text-align: right;">15.12円</td>
+</tr>
+</tbody>
+</table>
+<p>1年後の配当10円は既に与えられている。20%の成長率をかけるのは2年後の配当からであり、4年後の配当には5%を用いる。</p>
+</section>
+<section id="年後の株価を求める" class="level3">
+<h3 class="anchored" data-anchor-id="年後の株価を求める">2. 3年後の株価を求める</h3>
+<p>4年後以降の配当は5%で成長するため、定率成長モデルを使う。E20に <code>=C21/($C$11-$C$14)</code> を入力する。</p>
+<p><span class="math display">\[P_3=\frac{15.12}{0.10-0.05}=302.4\text{円}\]</span></p>
+<p><u>302.4円は3年後の時点の価値であるため、現在の価値を求めるには3期間割り引く。</u></p>
+</section>
+<section id="現在価値を合計する" class="level3">
+<h3 class="anchored" data-anchor-id="現在価値を合計する">3. 現在価値を合計する</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>求めるもの</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D18</td>
+<td>配当の現在価値</td>
+<td><code>=C18/(1+$C$11)^B18</code></td>
+<td>D20まで</td>
+</tr>
+<tr class="even">
+<td>F20</td>
+<td><span class="math inline">\(P_3\)</span>の現在価値</td>
+<td><code>=E20/(1+$C$11)^B20</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C25</td>
+<td>理論株価</td>
+<td><code>=SUM(D18:D20,F20)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[P_0=\frac{10}{1.1}+\frac{12}{1.1^2}+\frac{14.4+302.4}{1.1^3}\approx257.0\text{円}\]</span></p>
+<p>4年後以降の配当は<span class="math inline">\(P_3\)</span>に含まれるため、<span class="math inline">\(D_4\)</span>の現在価値をさらに加える必要はない。</p>
+</section>
+<section id="npv関数で確認する" class="level3">
+<h3 class="anchored" data-anchor-id="npv関数で確認する">4. NPV関数で確認する</h3>
+<p>第4・5回で使った<strong>NPV関数</strong>で、1年後からのキャッシュ・フローを割り引く。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>G18</td>
+<td><code>=C18</code></td>
+<td style="text-align: right;">10円</td>
+</tr>
+<tr class="even">
+<td>G19</td>
+<td><code>=C19</code></td>
+<td style="text-align: right;">12円</td>
+</tr>
+<tr class="odd">
+<td>G20</td>
+<td><code>=SUM(C20,E20)</code></td>
+<td style="text-align: right;">316.8円</td>
+</tr>
+<tr class="even">
+<td>C26</td>
+<td><code>=NPV(C11,G18:G20)</code></td>
+<td style="text-align: right;">約257.0円</td>
+</tr>
+</tbody>
+</table>
+<p>最終年のキャッシュ・フローは、配当と売却代金の合計である。<u>NPV関数の範囲には1年後からのキャッシュ・フローを入れ、現在の購入代金は入れない。</u> C25の現在価値の合計とC26の結果が一致することを確認する。</p>
+</section>
+</section>
+<section id="練習1理論株価と市場株価" class="level2">
+<h2 class="anchored" data-anchor-id="練習1理論株価と市場株価">練習1：理論株価と市場株価</h2>
+<!-- 第8回講義「練習1」。講義と同じ問題・数値を用いる。 -->
+<div class="practice">
+<p>問1　企業Cは、1株当たり60円の配当を永久に支払うと予想される。投資家が8%の収益率を要求している場合、この株式の理論株価を求めなさい。また、市場株価が700円のとき、この株式は割高か割安か答えなさい。</p>
+<p>問2　企業Dの1年後の1株当たり予想配当は40円であり、その後、年率3%で成長すると予想される。投資家が8%の収益率を要求している場合、この株式の理論株価を求めなさい。また、市場株価が850円のとき、この株式は割高か割安か答えなさい。</p>
+</div>
+<p>「練習1」シートを使う。C列が問1、D列が問2である。</p>
+<ol type="1">
+<li>C16・D16に、それぞれの理論株価を求める。</li>
+<li>C17・D17に、「理論株価 − 市場株価」を求める。</li>
+<li>C18・D18に、割安・割高・一致のいずれかを表示する式を入力する。</li>
+</ol>
+<p><strong>IF関数</strong>は、条件に応じて返す値を変える関数である。</p>
+<pre class="text"><code>=IF(条件, 条件が成立する場合, 条件が成立しない場合)</code></pre>
+<p>文字列は <code>"割安"</code> のように半角の二重引用符で囲む。</p>
+<details>
+<summary>
+計算後に確認：練習1の解答
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C16</td>
+<td><code>=C10/C11</code></td>
+<td style="text-align: right;">750円</td>
+</tr>
+<tr class="even">
+<td>D16</td>
+<td><code>=D10/(D11-D12)</code></td>
+<td style="text-align: right;">800円</td>
+</tr>
+<tr class="odd">
+<td>C17</td>
+<td><code>=C16-C13</code></td>
+<td style="text-align: right;">50円</td>
+</tr>
+<tr class="even">
+<td>D17</td>
+<td><code>=D16-D13</code></td>
+<td style="text-align: right;">−50円</td>
+</tr>
+</tbody>
+</table>
+<p>C18に次の式を入力し、D18まで右にコピーする。</p>
+<pre class="text"><code>=IF(C16&gt;C13,"割安",IF(C16&lt;C13,"割高","一致"))</code></pre>
+<p><span class="math display">\[P_0^{\mathrm{C}}=\frac{60}{0.08}=750\text{円},\qquad P_0^{\mathrm{D}}=\frac{40}{0.08-0.03}=800\text{円}\]</span></p>
+<p>企業Cは理論株価750円が市場株価700円を上回るため、割安である。企業Dは理論株価800円が市場株価850円を下回るため、割高である。</p>
+</details>
+</section>
+<section id="練習22段階成長モデル" class="level2">
+<h2 class="anchored" data-anchor-id="練習22段階成長モデル">練習2：2段階成長モデル</h2>
+<!-- 第8回講義「練習2」。講義と同じ問題・数値を用いる。 -->
+<div class="practice">
+<p>企業Fの1年後の1株当たり予想配当は20円である。配当は、2年後までは年率10%で成長し、3年後以降は年率4%で成長すると予想される。投資家が9%の収益率を要求している場合、この株式の理論株価を求めなさい。小数第1位まで求めなさい。</p>
+</div>
+<p>「練習2」シートを使う。C10:C14に条件が入っている。</p>
+<ol type="1">
+<li>C18:C20に、1～3年後の配当を求める。</li>
+<li>E19に、2年後の株価<span class="math inline">\(P_2\)</span>を求める。</li>
+<li>D18:D19に配当の現在価値、F19に<span class="math inline">\(P_2\)</span>の現在価値を求める。</li>
+<li>C25に現在価値の合計、C26にNPV関数による理論株価を求める。NPV関数で使うキャッシュ・フローはG18:G19に計算する。</li>
+</ol>
+<details>
+<summary>
+計算後に確認：練習2の解答
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C18</td>
+<td><code>=$C$10</code></td>
+<td style="text-align: right;">20円</td>
+</tr>
+<tr class="even">
+<td>C19</td>
+<td><code>=C18*(1+$C$12)</code></td>
+<td style="text-align: right;">22円</td>
+</tr>
+<tr class="odd">
+<td>C20</td>
+<td><code>=C19*(1+$C$14)</code></td>
+<td style="text-align: right;">22.88円</td>
+</tr>
+<tr class="even">
+<td>E19</td>
+<td><code>=C20/($C$11-$C$14)</code></td>
+<td style="text-align: right;">457.60円</td>
+</tr>
+<tr class="odd">
+<td>D18</td>
+<td><code>=C18/(1+$C$11)^B18</code></td>
+<td style="text-align: right;">約18.35円</td>
+</tr>
+<tr class="even">
+<td>D19</td>
+<td><code>=C19/(1+$C$11)^B19</code></td>
+<td style="text-align: right;">約18.52円</td>
+</tr>
+<tr class="odd">
+<td>F19</td>
+<td><code>=E19/(1+$C$11)^B19</code></td>
+<td style="text-align: right;">約385.15円</td>
+</tr>
+<tr class="even">
+<td>C25</td>
+<td><code>=SUM(D18:D19,F19)</code></td>
+<td style="text-align: right;">約422.0円</td>
+</tr>
+<tr class="odd">
+<td>G18</td>
+<td><code>=C18</code></td>
+<td style="text-align: right;">20円</td>
+</tr>
+<tr class="even">
+<td>G19</td>
+<td><code>=SUM(C19,E19)</code></td>
+<td style="text-align: right;">479.60円</td>
+</tr>
+<tr class="odd">
+<td>C26</td>
+<td><code>=NPV(C11,G18:G19)</code></td>
+<td style="text-align: right;">約422.0円</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[P_2=\frac{22.88}{0.09-0.04}=457.6\text{円}\]</span></p>
+<p><span class="math display">\[P_0=\frac{20}{1.09}+\frac{22+457.6}{1.09^2}\approx422.0\text{円}\]</span></p>
+<p><u><span class="math inline">\(P_2\)</span>は3年後以降の配当を2年後の時点で評価したものである。</u> 2年後の配当22円とともに2期間割り引く。</p>
+</details>
+</section>
+<section id="振り返り" class="level2">
+<h2 class="anchored" data-anchor-id="振り返り">振り返り</h2>
+<div class="chapter-summary">
+<ul>
+<li>株式投資の収益は、配当と売却による値上がり益・値下がり損からなる。</li>
+<li>DDMでは、将来の配当の期待値を現在価値に割り引いて理論株価を求める。</li>
+<li>ゼロ成長モデルは<span class="math inline">\(P_0=D/k\)</span>、定率成長モデルは<span class="math inline">\(P_0=D_1/(k-g)\)</span>である。</li>
+<li>2段階成長モデルでは、高成長段階の配当と、その最終年の株価を現在価値に割り引く。</li>
+</ul>
+</div>
+<p>計算後に、次の点を自分の言葉で説明する。</p>
+<ol type="1">
+<li>定率成長モデルの分子に、どの時点の配当を使うか。</li>
+<li>例3の<span class="math inline">\(P_3=302.4\)</span>円を、そのまま現在の理論株価に加えられないのはなぜか。</li>
+<li>理論株価が市場株価より高いとき、割安と評価するのはなぜか。</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kakyo1515\.github\.io\/finance_intro_exercise_2026-site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/07/index.html" class="pagination-link" aria-label="第7回：休講">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">第7回：休講</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

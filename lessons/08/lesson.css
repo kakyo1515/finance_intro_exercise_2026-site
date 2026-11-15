@@ -1,0 +1,23 @@
+/* Keep the established course layout and let long formulas scroll on mobile. */
+main.content { min-width: 0; }
+main mjx-container[display="true"] {
+  max-width: 100% !important;
+  min-width: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.3rem;
+}
+main .quarto-table-container { max-width: 100%; overflow-x: auto; }
+main details {
+  margin: 1.3rem 0 2rem;
+  padding: 0.8rem 1.1rem;
+  border: 1px solid #cbd8d9;
+  border-radius: 0.3rem;
+  background: #f7f9f8;
+}
+main summary { color: #007c73; cursor: pointer; }
+main summary:focus-visible { outline: 2px solid #007c73; outline-offset: 4px; }
+@media (max-width: 767px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; }
+  main details { padding: 0.7rem 0.8rem; }
+}
