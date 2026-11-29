@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第10回：ポートフォリオ理論 I – ファイナンス入門演習</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/08/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37294f0e61b532b0f7ebd5ccc0471b30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ada970402ac7522bda4dfe1cb552fea6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="lesson.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/09/index.html">第10回：ポートフォリオ理論 I</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ファイナンス入門演習</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第1回：Excelの基本操作</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第2回：お金の時間価値 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第3回：お金の時間価値 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第4回：投資の意思決定</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第5回：債券 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/06/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第6回：債券 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/07/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第7回：休講</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/08/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第8・9回：株式の価格評価</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/09/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">第10回：ポートフォリオ理論 I</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#到達目標" id="toc-到達目標" class="nav-link active" data-scroll-target="#到達目標">到達目標</a></li>
+  <li><a href="#基本事項" id="toc-基本事項" class="nav-link" data-scroll-target="#基本事項">基本事項</a>
+  <ul class="collapse">
+  <li><a href="#リターン" id="toc-リターン" class="nav-link" data-scroll-target="#リターン">リターン</a></li>
+  <li><a href="#期待リターン" id="toc-期待リターン" class="nav-link" data-scroll-target="#期待リターン">期待リターン</a></li>
+  <li><a href="#分散標準偏差" id="toc-分散標準偏差" class="nav-link" data-scroll-target="#分散標準偏差">分散・標準偏差</a></li>
+  <li><a href="#共分散相関係数" id="toc-共分散相関係数" class="nav-link" data-scroll-target="#共分散相関係数">共分散・相関係数</a></li>
+  <li><a href="#ポートフォリオの期待リターンとリスク" id="toc-ポートフォリオの期待リターンとリスク" class="nav-link" data-scroll-target="#ポートフォリオの期待リターンとリスク">ポートフォリオの期待リターンとリスク</a></li>
+  <li><a href="#リスク削減効果" id="toc-リスク削減効果" class="nav-link" data-scroll-target="#リスク削減効果">リスク削減効果</a></li>
+  </ul></li>
+  <li><a href="#使用する関数" id="toc-使用する関数" class="nav-link" data-scroll-target="#使用する関数">使用する関数</a>
+  <ul class="collapse">
+  <li><a href="#sumproduct関数" id="toc-sumproduct関数" class="nav-link" data-scroll-target="#sumproduct関数">SUMPRODUCT関数</a></li>
+  <li><a href="#sqrt関数" id="toc-sqrt関数" class="nav-link" data-scroll-target="#sqrt関数">SQRT関数</a></li>
+  <li><a href="#絶対参照と複合参照" id="toc-絶対参照と複合参照" class="nav-link" data-scroll-target="#絶対参照と複合参照">絶対参照と複合参照</a></li>
+  </ul></li>
+  <li><a href="#練習1期待リターン分散標準偏差" id="toc-練習1期待リターン分散標準偏差" class="nav-link" data-scroll-target="#練習1期待リターン分散標準偏差">練習1：期待リターン・分散・標準偏差</a></li>
+  <li><a href="#練習2共分散相関係数" id="toc-練習2共分散相関係数" class="nav-link" data-scroll-target="#練習2共分散相関係数">練習2：共分散・相関係数</a></li>
+  <li><a href="#練習3ポートフォリオの期待リターンと標準偏差" id="toc-練習3ポートフォリオの期待リターンと標準偏差" class="nav-link" data-scroll-target="#練習3ポートフォリオの期待リターンと標準偏差">練習3：ポートフォリオの期待リターンと標準偏差</a></li>
+  <li><a href="#練習4相関係数とリスク削減効果" id="toc-練習4相関係数とリスク削減効果" class="nav-link" data-scroll-target="#練習4相関係数とリスク削減効果">練習4：相関係数とリスク削減効果</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">第10回：ポートフォリオ理論 I</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>使用するExcelファイルのダウンロード</strong></p>
+<p><a href="files/ファイナンス入門演習_第10回.xlsx" class="btn btn-primary" download="ファイナンス入門演習_第10回.xlsx">ファイナンス入門演習_第10回.xlsxをダウンロード</a></p>
+<section id="到達目標" class="level2">
+<h2 class="anchored" data-anchor-id="到達目標">到達目標</h2>
+<ul>
+<li>各状態の実現リターンと発生確率から、期待リターン・分散・標準偏差を計算できる。</li>
+<li>2つの証券のリターンの共分散と相関係数を計算できる。</li>
+<li>2資産からなるポートフォリオの期待リターンと標準偏差を計算できる。</li>
+<li>相関係数が小さいほどリスク削減効果が大きいことを、表とグラフで確認できる。</li>
+</ul>
+</section>
+<section id="基本事項" class="level2">
+<h2 class="anchored" data-anchor-id="基本事項">基本事項</h2>
+<section id="リターン" class="level3">
+<h3 class="anchored" data-anchor-id="リターン">リターン</h3>
+<p>時点<span class="math inline">\(t-1\)</span>の価格を<span class="math inline">\(P_{t-1}\)</span>、時点<span class="math inline">\(t\)</span>の価格を<span class="math inline">\(P_t\)</span>とする。期中のキャッシュ・フローがない場合、<strong>リターン（投資収益率、Return）</strong>は次の式で求める。</p>
+<p><span class="math display">\[R_t=\frac{P_t-P_{t-1}}{P_{t-1}}\]</span></p>
+<p><u>リターンは、投資金額1単位当たりの収益性を表す。</u></p>
+</section>
+<section id="期待リターン" class="level3">
+<h3 class="anchored" data-anchor-id="期待リターン">期待リターン</h3>
+<p>将来の価格が確定していない場合、リターンは状態によって異なる値をとる。起き得る状態を<span class="math inline">\(s=1,2,\ldots,S\)</span>、各状態の発生確率を<span class="math inline">\(p_s\)</span>、状態<span class="math inline">\(s\)</span>の実現リターンを<span class="math inline">\(R_s\)</span>とする。</p>
+<p><strong>期待リターン（Expected Return）</strong>は、<u>各状態の実現リターンに発生確率を掛けて合計したもの</u>である。</p>
+<p><span class="math display">\[\mu=E[\tilde{R}]=\sum_{s=1}^{S}p_sR_s\]</span></p>
+<p>発生確率は<span class="math inline">\(p_s\geq0\)</span>、<span class="math inline">\(\sum_{s=1}^{S}p_s=1\)</span>を満たす。</p>
+</section>
+<section id="分散標準偏差" class="level3">
+<h3 class="anchored" data-anchor-id="分散標準偏差">分散・標準偏差</h3>
+<p><strong>分散（Variance）</strong>は、<u>各状態の実現リターンと期待リターンの乖離を2乗し、発生確率で加重平均したもの</u>である。<strong>標準偏差（Standard Deviation）</strong>は分散の正の平方根である。</p>
+<p><span class="math display">\[\sigma^2=\sum_{s=1}^{S}p_s(R_s-\mu)^2,\qquad \sigma=\sqrt{\sigma^2}\]</span></p>
+<p><u>標準偏差は、リターンと同じパーセント単位で、リターンのばらつき（リスク）を表す。</u></p>
+</section>
+<section id="共分散相関係数" class="level3">
+<h3 class="anchored" data-anchor-id="共分散相関係数">共分散・相関係数</h3>
+<p>2つの証券<span class="math inline">\(i\)</span>、<span class="math inline">\(j\)</span>のリターンの連動性は、<strong>共分散（Covariance）</strong>と<strong>相関係数（Correlation Coefficient）</strong>で表す。</p>
+<p><span class="math display">\[Cov[\tilde{R}_i,\tilde{R}_j]=\sum_{s=1}^{S}p_s(R_{is}-\mu_i)(R_{js}-\mu_j)\]</span></p>
+<p><span class="math display">\[\rho_{ij}=\frac{Cov[\tilde{R}_i,\tilde{R}_j]}{\sigma_i\sigma_j},\qquad -1\leq\rho_{ij}\leq1\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>相関係数</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(\rho_{ij}&gt;0\)</span></td>
+<td>一方のリターンが期待値を上回るとき、もう一方も上回る傾向がある</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(\rho_{ij}&lt;0\)</span></td>
+<td>一方のリターンが期待値を上回るとき、もう一方は下回る傾向がある</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\rho_{ij}=0\)</span></td>
+<td>リターンの間に線形の相関がない</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ポートフォリオの期待リターンとリスク" class="level3">
+<h3 class="anchored" data-anchor-id="ポートフォリオの期待リターンとリスク">ポートフォリオの期待リターンとリスク</h3>
+<p>資産1と資産2への投資比率を<span class="math inline">\(w_1\)</span>、<span class="math inline">\(w_2\)</span>（<span class="math inline">\(w_1+w_2=1\)</span>）とする。</p>
+<p><u>ポートフォリオの期待リターンは、各資産の期待リターンの加重平均である。</u></p>
+<p><span class="math display">\[\mu_p=w_1\mu_1+w_2\mu_2\]</span></p>
+<p><u>ポートフォリオの分散は、各資産の分散だけでなく、共分散（相関係数）の影響を受ける。</u></p>
+<p><span class="math display">\[\sigma_p^2=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2Cov[\tilde{R}_1,\tilde{R}_2]
+=w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\rho_{12}\sigma_1\sigma_2\]</span></p>
+</section>
+<section id="リスク削減効果" class="level3">
+<h3 class="anchored" data-anchor-id="リスク削減効果">リスク削減効果</h3>
+<p>相関係数が1のとき、ポートフォリオの標準偏差は各資産の標準偏差の加重平均<span class="math inline">\(w_1\sigma_1+w_2\sigma_2\)</span>に等しい。相関係数が1より小さいときは、加重平均より小さくなる。</p>
+<p><u>相関係数が1でない限り、2つの資産を組み合わせると、標準偏差を加重平均より引き下げることができる。相関係数が小さいほど、この<strong>リスク削減効果</strong>は大きい。</u></p>
+</section>
+</section>
+<section id="使用する関数" class="level2">
+<h2 class="anchored" data-anchor-id="使用する関数">使用する関数</h2>
+<section id="sumproduct関数" class="level3">
+<h3 class="anchored" data-anchor-id="sumproduct関数">SUMPRODUCT関数</h3>
+<p><strong>SUMPRODUCT関数</strong>は、対応する値の積を合計する関数である。</p>
+<pre class="text"><code>=SUMPRODUCT(配列1, 配列2, ...)</code></pre>
+<p>期待リターン<span class="math inline">\(\mu=\sum p_sR_s\)</span>は、発生確率の列と実現リターンの列を指定して求められる。</p>
+<pre class="text"><code>=SUMPRODUCT(F10:F12,H10:H12)</code></pre>
+<p>配列を3つ指定すると、3つの値の積を合計する。例えば、分散<span class="math inline">\(\sum p_s(R_s-\mu)^2\)</span>は、発生確率と偏差を2回指定して、<code>=SUMPRODUCT(F10:F12,I10:I12,I10:I12)</code> のように求められる。</p>
+</section>
+<section id="sqrt関数" class="level3">
+<h3 class="anchored" data-anchor-id="sqrt関数">SQRT関数</h3>
+<p><strong>SQRT関数</strong>は、正の平方根を返す関数である。標準偏差は分散の正の平方根なので、分散のセルを指定する。</p>
+<pre class="text"><code>=SQRT(数値)</code></pre>
+</section>
+<section id="絶対参照と複合参照" class="level3">
+<h3 class="anchored" data-anchor-id="絶対参照と複合参照">絶対参照と複合参照</h3>
+<p><code>$C$10</code>のように、列と行の両方に<code>$</code>を付けると、コピーしても参照先が動かない（<strong>絶対参照</strong>）。</p>
+<p><code>G$9</code>のように行だけに<code>$</code>を付けると、下にコピーしても9行目を参照し続け、右にコピーすると列だけが動く（<strong>複合参照</strong>）。練習4では、相関係数を並べた9行目を参照するときに使う。</p>
+</section>
+</section>
+<section id="練習1期待リターン分散標準偏差" class="level2">
+<h2 class="anchored" data-anchor-id="練習1期待リターン分散標準偏差">練習1：期待リターン・分散・標準偏差</h2>
+<!-- 第9回Beamer「練習1」（CMA 第1章 例題1-1）の証券C・数値を使用。 -->
+<div class="practice">
+<p>証券Cの<span class="math inline">\(t-1\)</span>期の価格は500円である。<span class="math inline">\(t\)</span>期の価格は、状態1（確率0.4）で600円、状態2（確率0.3）で500円、状態3（確率0.3）で400円となる。期中のキャッシュ・フローはないものとする。証券Cの期待リターン、分散、標準偏差を求めなさい。標準偏差は、パーセント表示で小数第1位まで求めなさい。</p>
+</div>
+<p>「練習1」シートを使う。題文を読み、C10に<span class="math inline">\(t-1\)</span>期の価格、F10:F12に発生確率、G10:G12に<span class="math inline">\(t\)</span>期の価格を入力する。</p>
+<ol type="1">
+<li>H10:H12に、各状態の実現リターン<span class="math inline">\(R_s=(P_t-P_{t-1})/P_{t-1}\)</span>を求める。</li>
+<li>F13に発生確率の合計を求め、1になることを確認する。</li>
+<li>C17に、SUMPRODUCT関数で期待リターン<span class="math inline">\(\mu\)</span>を求める。</li>
+<li>I10:I12に偏差<span class="math inline">\(R_s-\mu\)</span>、J10:J12にその2乗を求める。</li>
+<li>C18に分散、C19に標準偏差を求める。</li>
+</ol>
+<details>
+<summary>
+計算後に確認：練習1の解答
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>H10</td>
+<td><code>=(G10-$C$10)/$C$10</code></td>
+<td>H12まで</td>
+</tr>
+<tr class="even">
+<td>F13</td>
+<td><code>=SUM(F10:F12)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C17</td>
+<td><code>=SUMPRODUCT(F10:F12,H10:H12)</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>I10</td>
+<td><code>=H10-$C$17</code></td>
+<td>I12まで</td>
+</tr>
+<tr class="odd">
+<td>J10</td>
+<td><code>=I10^2</code></td>
+<td>J12まで</td>
+</tr>
+<tr class="even">
+<td>C18</td>
+<td><code>=SUMPRODUCT(F10:F12,J10:J12)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C19</td>
+<td><code>=SQRT(C18)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>状態</th>
+<th style="text-align: right;">実現リターン</th>
+<th style="text-align: right;">偏差</th>
+<th style="text-align: right;">偏差の2乗</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">20%</td>
+<td style="text-align: right;">18%</td>
+<td style="text-align: right;">0.0324</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">0%</td>
+<td style="text-align: right;">−2%</td>
+<td style="text-align: right;">0.0004</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">−20%</td>
+<td style="text-align: right;">−22%</td>
+<td style="text-align: right;">0.0484</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>期待リターン <span class="math inline">\(\mu\)</span></td>
+<td style="text-align: right;">2.00%</td>
+</tr>
+<tr class="even">
+<td>分散 <span class="math inline">\(\sigma^2\)</span></td>
+<td style="text-align: right;">0.0276</td>
+</tr>
+<tr class="odd">
+<td>標準偏差 <span class="math inline">\(\sigma\)</span></td>
+<td style="text-align: right;">16.6%</td>
+</tr>
+</tbody>
+</table>
+</details>
+</section>
+<section id="練習2共分散相関係数" class="level2">
+<h2 class="anchored" data-anchor-id="練習2共分散相関係数">練習2：共分散・相関係数</h2>
+<!-- 第9回Beamer「練習2」（CMA 第2章 例題2-2）の証券A・Bを使用。期待リターン・分散もExcelで求める。 -->
+<div class="practice">
+<p>証券Aと証券Bのリターンは、次のとおりである。両証券の期待リターン、分散、標準偏差、共分散、相関係数を求めなさい。相関係数は小数第3位まで求めなさい。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">証券Aのリターン</th>
+<th style="text-align: right;">証券Bのリターン</th>
+<th style="text-align: right;">発生確率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>状態1</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">40%</td>
+<td style="text-align: right;">0.2</td>
+</tr>
+<tr class="even">
+<td>状態2</td>
+<td style="text-align: right;">10%</td>
+<td style="text-align: right;">−10%</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+<tr class="odd">
+<td>状態3</td>
+<td style="text-align: right;">−30%</td>
+<td style="text-align: right;">−20%</td>
+<td style="text-align: right;">0.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>「練習2」シートを使う。F10:F12に発生確率、G10:H12に各証券のリターンを入力する。</p>
+<ol type="1">
+<li>C17とC18に、各証券の期待リターンを求める。</li>
+<li>I10:J12に、各証券の偏差（実現リターン−期待リターン）を求める。</li>
+<li>C19とC20に分散、C21とC22に標準偏差を求める。</li>
+<li>K10:K12に偏差の積を求め、C25に共分散を求める。</li>
+<li>C26に、共分散を2つの標準偏差の積で割って相関係数を求める。</li>
+</ol>
+<details>
+<summary>
+計算後に確認：練習2の解答
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C17</td>
+<td><code>=SUMPRODUCT(F10:F12,G10:G12)</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>C18</td>
+<td><code>=SUMPRODUCT(F10:F12,H10:H12)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>I10</td>
+<td><code>=G10-$C$17</code></td>
+<td>I12まで</td>
+</tr>
+<tr class="even">
+<td>J10</td>
+<td><code>=H10-$C$18</code></td>
+<td>J12まで</td>
+</tr>
+<tr class="odd">
+<td>C19</td>
+<td><code>=SUMPRODUCT(F10:F12,I10:I12,I10:I12)</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>C20</td>
+<td><code>=SUMPRODUCT(F10:F12,J10:J12,J10:J12)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C21</td>
+<td><code>=SQRT(C19)</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>C22</td>
+<td><code>=SQRT(C20)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>K10</td>
+<td><code>=I10*J10</code></td>
+<td>K12まで</td>
+</tr>
+<tr class="even">
+<td>C25</td>
+<td><code>=SUMPRODUCT(F10:F12,K10:K12)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C26</td>
+<td><code>=C25/(C21*C22)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">証券A</th>
+<th style="text-align: right;">証券B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>期待リターン</td>
+<td style="text-align: right;">2.00%</td>
+<td style="text-align: right;">−4.00%</td>
+</tr>
+<tr class="even">
+<td>分散</td>
+<td style="text-align: right;">0.0896</td>
+<td style="text-align: right;">0.0504</td>
+</tr>
+<tr class="odd">
+<td>標準偏差</td>
+<td style="text-align: right;">29.93%</td>
+<td style="text-align: right;">22.45%</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>共分散</td>
+<td style="text-align: right;">0.0608</td>
+</tr>
+<tr class="even">
+<td>相関係数</td>
+<td style="text-align: right;">0.905</td>
+</tr>
+</tbody>
+</table>
+<p><u>相関係数は0.905であり、両証券のリターンには強い正の相関がある。</u></p>
+</details>
+</section>
+<section id="練習3ポートフォリオの期待リターンと標準偏差" class="level2">
+<h2 class="anchored" data-anchor-id="練習3ポートフォリオの期待リターンと標準偏差">練習3：ポートフォリオの期待リターンと標準偏差</h2>
+<!-- 第9回Beamer「練習3」（CMA 第2章 例題2-3）。 -->
+<div class="practice">
+<p>練習2の証券Aと証券Bを30%と70%の比率で組み合わせたポートフォリオの期待リターンと標準偏差を求めなさい。期待リターンは証券Aが2%、証券Bが−4%、分散は証券Aが0.0896、証券Bが0.0504、共分散は0.0608を用いる。標準偏差は、パーセント表示で小数第1位まで求めなさい。</p>
+</div>
+<p>「練習3」シートを使う。C10に証券Aへの投資比率、C12:C16に題文の値を入力する。</p>
+<ol type="1">
+<li>C11に、証券Bへの投資比率を<span class="math inline">\(1-w_A\)</span>で求める。</li>
+<li>C19に期待リターン<span class="math inline">\(\mu_p=w_A\mu_A+w_B\mu_B\)</span>を求める。</li>
+<li>C20に分散<span class="math inline">\(\sigma_p^2=w_A^2\sigma_A^2+w_B^2\sigma_B^2+2w_Aw_BCov[\tilde{R}_A,\tilde{R}_B]\)</span>を求め、C21に標準偏差を求める。</li>
+</ol>
+<details>
+<summary>
+計算後に確認：練習3の解答
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C11</td>
+<td><code>=1-C10</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>C19</td>
+<td><code>=C10*C12+C11*C13</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C20</td>
+<td><code>=C10^2*C14+C11^2*C15+2*C10*C11*C16</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>C21</td>
+<td><code>=SQRT(C20)</code></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>期待リターン</td>
+<td style="text-align: right;">−2.20%</td>
+</tr>
+<tr class="even">
+<td>分散</td>
+<td style="text-align: right;">0.058296</td>
+</tr>
+<tr class="odd">
+<td>標準偏差</td>
+<td style="text-align: right;">24.1%</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[\sigma_p^2=0.3^2(0.0896)+0.7^2(0.0504)+2(0.3)(0.7)(0.0608)=0.058296\]</span></p>
+</details>
+</section>
+<section id="練習4相関係数とリスク削減効果" class="level2">
+<h2 class="anchored" data-anchor-id="練習4相関係数とリスク削減効果">練習4：相関係数とリスク削減効果</h2>
+<!-- 第9回Beamer「リスク削減効果」の図（σ_A=30%、σ_B=20%、ρ=1, 0.5, 0, −0.5, −1）をExcelで再現。 -->
+<div class="practice">
+<p>証券Aの標準偏差は30%、証券Bの標準偏差は20%である。証券Aへの投資比率を0から1まで0.1ずつ変化させたとき、相関係数が1、0.5、0、−0.5、−1のそれぞれについて、ポートフォリオの標準偏差を求めなさい。また、標準偏差の加重平均と比較しなさい。</p>
+</div>
+<p>「練習4」シートを使う。C10とC11に各証券の標準偏差を入力する。E10:E20には証券Aへの投資比率、G9:K9には相関係数が入力されている。</p>
+<ol type="1">
+<li>F10:F20に、標準偏差の加重平均<span class="math inline">\(w_A\sigma_A+(1-w_A)\sigma_B\)</span>を求める。</li>
+<li>G10に、ポートフォリオの標準偏差を求める数式を入力する。投資比率はE列、相関係数は9行目を参照する。</li>
+<li>G10の数式をG10:K20にコピーする。</li>
+<li>E9:K20を選択し、［挿入］から<strong>散布図（直線とマーカー）</strong>を作成する。横軸を証券Aへの投資比率、縦軸を標準偏差とし、表の右側に配置する。</li>
+</ol>
+<p><u>G10では、投資比率は<code>$E10</code>、相関係数は<code>G$9</code>のように複合参照にする。</u>こうすると、1つの数式をコピーするだけで表全体を計算できる。</p>
+<details>
+<summary>
+計算後に確認：練習4の解答
+</summary>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F10</td>
+<td><code>=E10*$C$10+(1-E10)*$C$11</code></td>
+<td>F20まで</td>
+</tr>
+<tr class="even">
+<td>G10</td>
+<td><code>=SQRT($E10^2*$C$10^2+(1-$E10)^2*$C$11^2+2*$E10*(1-$E10)*G$9*$C$10*$C$11)</code></td>
+<td>G10:K20</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">証券Aの投資比率</th>
+<th style="text-align: right;">加重平均</th>
+<th style="text-align: right;"><span class="math inline">\(\rho=1\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\rho=0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\rho=0\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\rho=-0.5\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(\rho=-1\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">20.00%</td>
+<td style="text-align: right;">20.00%</td>
+<td style="text-align: right;">20.00%</td>
+<td style="text-align: right;">20.00%</td>
+<td style="text-align: right;">20.00%</td>
+<td style="text-align: right;">20.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.2</td>
+<td style="text-align: right;">22.00%</td>
+<td style="text-align: right;">22.00%</td>
+<td style="text-align: right;">19.70%</td>
+<td style="text-align: right;">17.09%</td>
+<td style="text-align: right;">14.00%</td>
+<td style="text-align: right;">10.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.4</td>
+<td style="text-align: right;">24.00%</td>
+<td style="text-align: right;">24.00%</td>
+<td style="text-align: right;">20.78%</td>
+<td style="text-align: right;">16.97%</td>
+<td style="text-align: right;">12.00%</td>
+<td style="text-align: right;">0.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.6</td>
+<td style="text-align: right;">26.00%</td>
+<td style="text-align: right;">26.00%</td>
+<td style="text-align: right;">23.07%</td>
+<td style="text-align: right;">19.70%</td>
+<td style="text-align: right;">15.62%</td>
+<td style="text-align: right;">10.00%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;">28.00%</td>
+<td style="text-align: right;">28.00%</td>
+<td style="text-align: right;">26.23%</td>
+<td style="text-align: right;">24.33%</td>
+<td style="text-align: right;">22.27%</td>
+<td style="text-align: right;">20.00%</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">30.00%</td>
+<td style="text-align: right;">30.00%</td>
+<td style="text-align: right;">30.00%</td>
+<td style="text-align: right;">30.00%</td>
+<td style="text-align: right;">30.00%</td>
+<td style="text-align: right;">30.00%</td>
+</tr>
+</tbody>
+</table>
+<p>（0.1、0.3、0.5、0.7、0.9の行は省略している。）</p>
+<ul>
+<li>相関係数が1のとき、標準偏差は加重平均と等しい。</li>
+<li>相関係数が1より小さいとき、標準偏差は加重平均より小さい。</li>
+<li>相関係数が−1のとき、投資比率0.4で標準偏差は0になる。</li>
+</ul>
+<p><u>相関係数が小さいほど、ポートフォリオの標準偏差は小さくなり、リスク削減効果は大きい。</u></p>
+</details>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kakyo1515\.github\.io\/finance_intro_exercise_2026-site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/08/index.html" class="pagination-link" aria-label="第8・9回：株式の価格評価">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">第8・9回：株式の価格評価</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
