@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>第11・12回：ポートフォリオ理論 II, III – ファイナンス入門演習</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../lessons/09/index.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-37294f0e61b532b0f7ebd5ccc0471b30.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-ada970402ac7522bda4dfe1cb552fea6.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "一致なし",
+    "search-matching-documents-text": "一致した文書",
+    "search-copy-link-title": "検索へのリンクをコピー",
+    "search-hide-matches-text": "追加の検索結果を非表示",
+    "search-more-match-text": "追加の検索結果",
+    "search-more-matches-text": "追加の検索結果",
+    "search-clear-button-title": "消去",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "検索",
+    "search-label": "サーチ"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="lesson.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../lessons/10/index.html">第11・12回：ポートフォリオ理論 II, III</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="サイドバーを切り替える" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="サーチ" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">ファイナンス入門演習</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="サーチ"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第1回：Excelの基本操作</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/02/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第2回：お金の時間価値 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/03/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第3回：お金の時間価値 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/04/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第4回：投資の意思決定</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/05/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第5回：債券 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/06/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第6回：債券 II</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/07/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第7回：休講</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/08/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第8・9回：株式の価格評価</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/09/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">第10回：ポートフォリオ理論 I</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../lessons/10/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">第11・12回：ポートフォリオ理論 II, III</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">目次</h2>
+   
+  <ul>
+  <li><a href="#到達目標" id="toc-到達目標" class="nav-link active" data-scroll-target="#到達目標">到達目標</a></li>
+  <li><a href="#基本事項" id="toc-基本事項" class="nav-link" data-scroll-target="#基本事項">基本事項</a>
+  <ul class="collapse">
+  <li><a href="#投資可能集合" id="toc-投資可能集合" class="nav-link" data-scroll-target="#投資可能集合">投資可能集合</a></li>
+  <li><a href="#最小分散ポートフォリオと効率的フロンティア" id="toc-最小分散ポートフォリオと効率的フロンティア" class="nav-link" data-scroll-target="#最小分散ポートフォリオと効率的フロンティア">最小分散ポートフォリオと効率的フロンティア</a></li>
+  <li><a href="#接点ポートフォリオと資本市場線" id="toc-接点ポートフォリオと資本市場線" class="nav-link" data-scroll-target="#接点ポートフォリオと資本市場線">接点ポートフォリオと資本市場線</a></li>
+  <li><a href="#効用関数と最適ポートフォリオ" id="toc-効用関数と最適ポートフォリオ" class="nav-link" data-scroll-target="#効用関数と最適ポートフォリオ">効用関数と最適ポートフォリオ</a></li>
+  </ul></li>
+  <li><a href="#使用する機能" id="toc-使用する機能" class="nav-link" data-scroll-target="#使用する機能">使用する機能</a>
+  <ul class="collapse">
+  <li><a href="#データテーブルwhat-if分析" id="toc-データテーブルwhat-if分析" class="nav-link" data-scroll-target="#データテーブルwhat-if分析">データテーブル（What-If分析）</a></li>
+  <li><a href="#ソルバー" id="toc-ソルバー" class="nav-link" data-scroll-target="#ソルバー">ソルバー</a></li>
+  <li><a href="#na関数" id="toc-na関数" class="nav-link" data-scroll-target="#na関数">NA関数</a></li>
+  <li><a href="#散布図" id="toc-散布図" class="nav-link" data-scroll-target="#散布図">散布図</a></li>
+  </ul></li>
+  <li><a href="#練習1投資可能集合" id="toc-練習1投資可能集合" class="nav-link" data-scroll-target="#練習1投資可能集合">練習1：投資可能集合</a></li>
+  <li><a href="#練習2最小分散ポートフォリオと効率的フロンティア" id="toc-練習2最小分散ポートフォリオと効率的フロンティア" class="nav-link" data-scroll-target="#練習2最小分散ポートフォリオと効率的フロンティア">練習2：最小分散ポートフォリオと効率的フロンティア</a></li>
+  <li><a href="#練習3接点ポートフォリオと資本市場線" id="toc-練習3接点ポートフォリオと資本市場線" class="nav-link" data-scroll-target="#練習3接点ポートフォリオと資本市場線">練習3：接点ポートフォリオと資本市場線</a></li>
+  <li><a href="#練習4最適ポートフォリオ" id="toc-練習4最適ポートフォリオ" class="nav-link" data-scroll-target="#練習4最適ポートフォリオ">練習4：最適ポートフォリオ</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">第11・12回：ポートフォリオ理論 II, III</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>使用するExcelファイルのダウンロード</strong></p>
+<p><a href="files/ファイナンス入門演習_第11回.xlsx" class="btn btn-primary" download="ファイナンス入門演習_第11回.xlsx">ファイナンス入門演習_第11回.xlsxをダウンロード</a></p>
+<section id="到達目標" class="level2">
+<h2 class="anchored" data-anchor-id="到達目標">到達目標</h2>
+<ul>
+<li>2資産の投資比率を変化させ、投資可能集合を平均・標準偏差平面に描ける。</li>
+<li>ソルバーを用いて最小分散ポートフォリオを求め、効率的フロンティアを描ける。</li>
+<li>安全資産がある場合に、ソルバーを用いて接点ポートフォリオを求め、資本市場線を描ける。</li>
+<li>効用関数を用いて、最適な配分比率と最適ポートフォリオを求められる。</li>
+</ul>
+</section>
+<section id="基本事項" class="level2">
+<h2 class="anchored" data-anchor-id="基本事項">基本事項</h2>
+<p>演習では、講義と同じ次の2つのリスク資産を用いる。空売りは行わないものとする。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th style="text-align: right;">期待リターン</th>
+<th style="text-align: right;">標準偏差</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>資産1</td>
+<td style="text-align: right;"><span class="math inline">\(\mu_1=10\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sigma_1=30\%\)</span></td>
+</tr>
+<tr class="even">
+<td>資産2</td>
+<td style="text-align: right;"><span class="math inline">\(\mu_2=5\%\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(\sigma_2=20\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>相関係数は<span class="math inline">\(\rho_{12}=0\)</span>である。</p>
+<section id="投資可能集合" class="level3">
+<h3 class="anchored" data-anchor-id="投資可能集合">投資可能集合</h3>
+<p>資産1と資産2への投資比率を<span class="math inline">\(w_1\)</span>、<span class="math inline">\(w_2=1-w_1\)</span>とすると、ポートフォリオの期待リターンと標準偏差は次のようになる。</p>
+<p><span class="math display">\[\mu_p=w_1\mu_1+w_2\mu_2,\qquad
+\sigma_p=\sqrt{w_1^2\sigma_1^2+w_2^2\sigma_2^2+2w_1w_2\rho_{12}\sigma_1\sigma_2}\]</span></p>
+<p><strong>投資可能集合</strong>とは、<u>投資比率を変化させたときに実現可能な、すべての<span class="math inline">\((\sigma_p,\mu_p)\)</span>の組み合わせの集合</u>である。2資産の場合、平均・標準偏差平面上の曲線になる。</p>
+</section>
+<section id="最小分散ポートフォリオと効率的フロンティア" class="level3">
+<h3 class="anchored" data-anchor-id="最小分散ポートフォリオと効率的フロンティア">最小分散ポートフォリオと効率的フロンティア</h3>
+<p>投資可能集合の中でリスクが最小となるポートフォリオを、<strong>最小分散ポートフォリオ（Global Minimum Variance Portfolio）</strong>という。</p>
+<p><strong>効率的フロンティア</strong>とは、<u>同じリスクで期待リターンが最も高く、同じ期待リターンでリスクが最も小さい</u>効率的ポートフォリオの集合であり、<u>最小分散ポートフォリオより上側の境界</u>である。</p>
+</section>
+<section id="接点ポートフォリオと資本市場線" class="level3">
+<h3 class="anchored" data-anchor-id="接点ポートフォリオと資本市場線">接点ポートフォリオと資本市場線</h3>
+<p>安全資産のリターンを<strong>リスクフリー・レート</strong>といい、<span class="math inline">\(r_f\)</span>と表す（演習では<span class="math inline">\(r_f=3\%\)</span>）。ポートフォリオの<strong>シャープ・レシオ</strong>は次の式で表される。</p>
+<p><span class="math display">\[S=\frac{\mu_p-r_f}{\sigma_p}\]</span></p>
+<p><u>安全資産と組み合わせると、リスクとリターンの関係は、安全資産から引いた直線になり、その傾きはシャープ・レシオである。</u></p>
+<p>安全資産から引いた直線のうち、リスク資産の投資可能集合に接する直線を<strong>資本市場線</strong>という。接点で表されるリスク資産のみのポートフォリオを<strong>接点ポートフォリオ</strong>といい、<span class="math inline">\(T\)</span>と表す。<u>接点ポートフォリオは、シャープ・レシオが最大となるリスク資産のポートフォリオである。</u>安全資産がある場合の効率的フロンティアは、資本市場線である。</p>
+<p><span class="math display">\[\mu_p=r_f+\frac{\mu_T-r_f}{\sigma_T}\,\sigma_p\]</span></p>
+</section>
+<section id="効用関数と最適ポートフォリオ" class="level3">
+<h3 class="anchored" data-anchor-id="効用関数と最適ポートフォリオ">効用関数と最適ポートフォリオ</h3>
+<p>講義では、次の効用関数を用いた。<span class="math inline">\(\gamma\)</span>は正の定数であり、<strong>リスク回避度</strong>という。</p>
+<p><span class="math display">\[U=\mu_p-\frac{\gamma}{2}\,\sigma_p^2\]</span></p>
+<p>Tと安全資産に<span class="math inline">\(w_r\)</span>と<span class="math inline">\(1-w_r\)</span>の比率で投資すると、<span class="math inline">\(\mu_p=r_f+w_r(\mu_T-r_f)\)</span>、<span class="math inline">\(\sigma_p=w_r\sigma_T\)</span>であるから、効用は<span class="math inline">\(w_r\)</span>の関数になる。効用を最大にする配分比率は次の式で表される。</p>
+<p><span class="math display">\[w_r^{*}=\frac{\mu_T-r_f}{\gamma\,\sigma_T^2}\]</span></p>
+<p><u>リスク資産の組み合わせ（T）は、投資家のリスクに対する選好と無関係に決まり、リスク回避度によって異なるのはTと安全資産の配分比率<span class="math inline">\(w_r\)</span>だけである</u>（<strong>分離定理</strong>）。</p>
+</section>
+</section>
+<section id="使用する機能" class="level2">
+<h2 class="anchored" data-anchor-id="使用する機能">使用する機能</h2>
+<section id="データテーブルwhat-if分析" class="level3">
+<h3 class="anchored" data-anchor-id="データテーブルwhat-if分析">データテーブル（What-If分析）</h3>
+<p><strong>データテーブル</strong>は、1つのセル（代入セル）の値を変えたときに、数式の結果がどう変わるかを一覧表にする機能である。今回は、投資比率を代入セルにして、グラフを描くための標準偏差・期待リターンなどを一度に求める。</p>
+<ol type="1">
+<li>左の列に、代入したい値（例：投資比率0, 0.05, …, 1）を縦に並べる。</li>
+<li>その1行上、1つ右のセルから右に、結果を表示したいセルへの参照（例：<code>=C22</code>、<code>=C20</code>）を入力する。</li>
+<li>値の列と参照の行を含む範囲（例：E10:G111）を選択する。</li>
+<li>［データ］→［What-If分析］→［データテーブル］を選び、<strong>列の代入セル</strong>に投資比率のセル（例：C16）を指定して［OK］を押す。</li>
+</ol>
+<p><u>データテーブルの中のセルは<code>{=TABLE(,C16)}</code>と表示され、個別に編集できない。</u>やり直す場合は、データテーブルの範囲全体を選択して削除する。</p>
+</section>
+<section id="ソルバー" class="level3">
+<h3 class="anchored" data-anchor-id="ソルバー">ソルバー</h3>
+<p><strong>ソルバー</strong>は、指定したセル（目的セル）の値が最大または最小となるように、別のセル（変数セル）の値を探す機能である。今回は、最小分散ポートフォリオ、接点ポートフォリオ、最適な配分比率を求めるのに用いる。</p>
+<p><strong>ソルバーを使えるようにする（最初の1回だけ）</strong></p>
+<ul>
+<li>Windows：［ファイル］→［オプション］→［アドイン］→ 下の「管理」で［Excel アドイン］を選んで［設定］→［ソルバー アドイン］にチェック → ［OK］</li>
+<li>Mac：［ツール］→［Excel アドイン］→［ソルバー アドイン］にチェック → ［OK］</li>
+</ul>
+<p>［データ］タブの右端に［ソルバー］が表示されれば準備完了である。</p>
+<p><strong>ソルバーの設定</strong></p>
+<ol type="1">
+<li>変数セルに適当な初期値（例：0.5）を入力しておく。</li>
+<li>［データ］→［ソルバー］を開き、次のように設定する。</li>
+</ol>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>項目</th>
+<th>設定する内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>目的セルの設定</td>
+<td>最大化・最小化したい値（標準偏差、シャープ・レシオ、効用）のセル</td>
+</tr>
+<tr class="even">
+<td>目標値</td>
+<td>［最大値］または［最小値］</td>
+</tr>
+<tr class="odd">
+<td>変数セルの変更</td>
+<td>投資比率・配分比率のセル</td>
+</tr>
+<tr class="even">
+<td>制約条件の対象</td>
+<td>［追加］で、例えば「変数セル &gt;= 0」「変数セル &lt;= 1」</td>
+</tr>
+<tr class="odd">
+<td>解決方法の選択</td>
+<td>［GRG 非線形］</td>
+</tr>
+</tbody>
+</table>
+<ol start="3" type="1">
+<li>［解決］を押し、「ソルバーの結果」で［ソルバーの解の保持］を選んで［OK］を押す。</li>
+</ol>
+<p><u>ソルバーで求めた値は、表（0.01刻み）では表せない細かい値まで求まるため、講義で求めた値（例：<span class="math inline">\(4/13\)</span>、<span class="math inline">\(14/23\)</span>）と一致する。</u></p>
+</section>
+<section id="na関数" class="level3">
+<h3 class="anchored" data-anchor-id="na関数">NA関数</h3>
+<p><strong>NA関数</strong>は、エラー値<code>#N/A</code>を返す。散布図では<code>#N/A</code>のセルは描かれないため、効率的フロンティアだけを描くときに用いる。</p>
+<pre class="text"><code>=IF(E11&gt;=$C$24,G11,NA())</code></pre>
+</section>
+<section id="散布図" class="level3">
+<h3 class="anchored" data-anchor-id="散布図">散布図</h3>
+<p>横軸に標準偏差、縦軸に期待リターンをとる。標準偏差と期待リターンの2列を選択し、［挿入］→［散布図］→<strong>散布図（平滑線とマーカー）</strong>（または平滑線）を選ぶ。系列を追加するときは、グラフを右クリックして［データの選択］から、系列ごとにXの値とYの値を指定する。</p>
+</section>
+</section>
+<section id="練習1投資可能集合" class="level2">
+<h2 class="anchored" data-anchor-id="練習1投資可能集合">練習1：投資可能集合</h2>
+<!-- 練習1～3は「練習1-3」シートで、条件とデータテーブルを共有する。数値はBeamer第11回 例1（資産1：μ=10%,σ=30%、資産2：μ=5%,σ=20%、ρ=0、空売りなし）。表とグラフは2025年度第10回Excelと同じくデータテーブルと散布図。 -->
+<div class="practice">
+<p>資産1の期待リターンは10%、標準偏差は30%、資産2の期待リターンは5%、標準偏差は20%、相関係数は0である。空売りは行わないものとする。資産1への投資比率<span class="math inline">\(w_1\)</span>を0から1まで0.01ずつ変化させたときのポートフォリオの標準偏差と期待リターンを求め、投資可能集合を平均・標準偏差平面に描きなさい。</p>
+</div>
+<p>練習1～3は、<strong>「練習1-3」シート</strong>を続けて使う。条件と表は3つの練習で共通である。</p>
+<ol type="1">
+<li>C10:C15に題文の値（C15のリスクフリー・レート3%は練習3で使う）を入力し、C16に資産1への投資比率として0.4を入力する。</li>
+<li>C17に資産2への投資比率<span class="math inline">\(w_2=1-w_1\)</span>を求める。</li>
+<li>C20に期待リターン、C21に分散、C22に標準偏差を求める。</li>
+<li>F10に<code>=C22</code>、G10に<code>=C20</code>を入力する。</li>
+<li>E10:G111を選択し、［データ］→［What-If分析］→［データテーブル］で、<strong>列の代入セル</strong>にC16を指定する。</li>
+<li>F11:G111を選択し、散布図（平滑線）を作成する。横軸が標準偏差、縦軸が期待リターンになる。</li>
+</ol>
+<p><u>C16はデータテーブルの代入セルであり、表の値はC16に入力した値に関係なく求まる。</u>0.4は、表を作る前に1つのポートフォリオで数式を確認するための値である。</p>
+<details>
+<summary>
+計算後に確認：練習1の解答
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式・操作</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C17</td>
+<td><code>=1-C16</code></td>
+</tr>
+<tr class="even">
+<td>C20</td>
+<td><code>=C16*C10+C17*C11</code></td>
+</tr>
+<tr class="odd">
+<td>C21</td>
+<td><code>=C16^2*C12^2+C17^2*C13^2+2*C16*C17*C14*C12*C13</code></td>
+</tr>
+<tr class="even">
+<td>C22</td>
+<td><code>=SQRT(C21)</code></td>
+</tr>
+<tr class="odd">
+<td>F10, G10</td>
+<td><code>=C22</code>、<code>=C20</code></td>
+</tr>
+<tr class="even">
+<td>F11:G111</td>
+<td>データテーブル（列の代入セル：C16）→ <code>{=TABLE(,C16)}</code></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math inline">\(w_1=0.4\)</span>のとき、期待リターンは7.00%、標準偏差は16.97%である。</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(w_1\)</span></th>
+<th style="text-align: right;">0.0</th>
+<th style="text-align: right;">0.2</th>
+<th style="text-align: right;">0.3</th>
+<th style="text-align: right;">0.4</th>
+<th style="text-align: right;">0.6</th>
+<th style="text-align: right;">0.8</th>
+<th style="text-align: right;">1.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>標準偏差</td>
+<td style="text-align: right;">20.00%</td>
+<td style="text-align: right;">17.09%</td>
+<td style="text-align: right;">16.64%</td>
+<td style="text-align: right;">16.97%</td>
+<td style="text-align: right;">19.70%</td>
+<td style="text-align: right;">24.33%</td>
+<td style="text-align: right;">30.00%</td>
+</tr>
+<tr class="even">
+<td>期待リターン</td>
+<td style="text-align: right;">5.00%</td>
+<td style="text-align: right;">6.00%</td>
+<td style="text-align: right;">6.50%</td>
+<td style="text-align: right;">7.00%</td>
+<td style="text-align: right;">8.00%</td>
+<td style="text-align: right;">9.00%</td>
+<td style="text-align: right;">10.00%</td>
+</tr>
+</tbody>
+</table>
+<p><u>投資可能集合は、資産2（20%, 5%）と資産1（30%, 10%）を結ぶ、左に膨らんだ曲線になる。</u></p>
+</details>
+</section>
+<section id="練習2最小分散ポートフォリオと効率的フロンティア" class="level2">
+<h2 class="anchored" data-anchor-id="練習2最小分散ポートフォリオと効率的フロンティア">練習2：最小分散ポートフォリオと効率的フロンティア</h2>
+<!-- Beamer第11回の最小分散ポートフォリオ（w1=4/13≈0.308、σ=16.64%、μ=6.54%）。最小化は岩城資料（Excel操作法10.2）と同じくソルバー。 -->
+<div class="practice">
+<p>練習1の資産1と資産2について、ソルバーを用いて、標準偏差が最小となるポートフォリオ（最小分散ポートフォリオ）の投資比率、標準偏差、期待リターンを求めなさい。また、効率的フロンティアを描きなさい。</p>
+</div>
+<p>「練習1-3」シートの続きを使う。</p>
+<ol type="1">
+<li>C25（変数セル）に初期値0.5を入力する。</li>
+<li>C26に標準偏差、C27に期待リターンを、C25の投資比率を用いて求める。</li>
+<li>ソルバーで、目的セルC26を<strong>最小値</strong>、変数セルC25、制約条件<code>C25&gt;=0</code>、<code>C25&lt;=1</code>として解決する。</li>
+<li>H11に、<span class="math inline">\(w_1\)</span>がC25以上のときは期待リターン、それ以外は<code>NA()</code>を返す数式を入力し、H111までコピーする。</li>
+<li>散布図を作成し、投資可能集合（X：F11:F111、Y：G11:G111）、効率的フロンティア（X：F11:F111、Y：H11:H111）、最小分散ポートフォリオ（X：C26、Y：C27）の3つの系列を描く。</li>
+</ol>
+<details>
+<summary>
+計算後に確認：練習2の解答
+</summary>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式・設定</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C26</td>
+<td><code>=SQRT(C25^2*C12^2+(1-C25)^2*C13^2+2*C25*(1-C25)*C14*C12*C13)</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>C27</td>
+<td><code>=C25*C10+(1-C25)*C11</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>ソルバー</td>
+<td>目的セル C26（最小値）、変数セル C25、制約条件 C25&gt;=0, C25&lt;=1</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>H11</td>
+<td><code>=IF(E11&gt;=$C$25,G11,NA())</code></td>
+<td>H111まで</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>資産1の投資比率 <span class="math inline">\(w_1\)</span></td>
+<td style="text-align: right;">0.3077</td>
+</tr>
+<tr class="even">
+<td>標準偏差</td>
+<td style="text-align: right;">16.64%</td>
+</tr>
+<tr class="odd">
+<td>期待リターン</td>
+<td style="text-align: right;">6.54%</td>
+</tr>
+</tbody>
+</table>
+<p>講義で求めた最小分散ポートフォリオ（<span class="math inline">\(w_1=4/13\approx0.308\)</span>）と一致する。</p>
+<p><u>効率的フロンティアは、最小分散ポートフォリオから資産1までの、投資可能集合の上側の部分である。</u></p>
+</details>
+</section>
+<section id="練習3接点ポートフォリオと資本市場線" class="level2">
+<h2 class="anchored" data-anchor-id="練習3接点ポートフォリオと資本市場線">練習3：接点ポートフォリオと資本市場線</h2>
+<!-- Beamer第11回 例3（r_f=3%、T：w1=14/23≈0.609、μ_T=8.04%、σ_T=19.87%、シャープ・レシオ0.254）。最大化はソルバー。 -->
+<div class="practice">
+<p>練習1の資産1と資産2に加えて、リスクフリー・レート3%の安全資産に投資できるとする。ソルバーを用いて、シャープ・レシオが最大となるポートフォリオ（接点ポートフォリオT）の投資比率、期待リターン、標準偏差を求めなさい。また、安全資産を含む効率的フロンティア（資本市場線）を描きなさい。</p>
+</div>
+<p>「練習1-3」シートの続きを使う。</p>
+<ol type="1">
+<li>C30（変数セル）に初期値0.5を入力する。</li>
+<li>C31に期待リターン、C32に標準偏差、C33にシャープ・レシオ<span class="math inline">\((\mu_T-r_f)/\sigma_T\)</span>を求める。</li>
+<li>ソルバーで、目的セルC33を<strong>最大値</strong>、変数セルC30、制約条件<code>C30&gt;=0</code>、<code>C30&lt;=1</code>として解決する。</li>
+<li>K11に、資本市場線<span class="math inline">\(\mu_p=r_f+(\text{シャープ・レシオ})\times\sigma_p\)</span>を求め、K18までコピーする。</li>
+<li>散布図を作成し、投資可能集合（F・G列）、資本市場線（J・K列）、接点ポートフォリオ（X：C32、Y：C31）の3つの系列を描く。</li>
+</ol>
+<details>
+<summary>
+計算後に確認：練習3の解答
+</summary>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式・設定</th>
+<th>コピー先</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C31</td>
+<td><code>=C30*C10+(1-C30)*C11</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>C32</td>
+<td><code>=SQRT(C30^2*C12^2+(1-C30)^2*C13^2+2*C30*(1-C30)*C14*C12*C13)</code></td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>C33</td>
+<td><code>=(C31-C15)/C32</code></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>ソルバー</td>
+<td>目的セル C33（最大値）、変数セル C30、制約条件 C30&gt;=0, C30&lt;=1</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>K11</td>
+<td><code>=$C$15+$C$33*J11</code></td>
+<td>K18まで</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>資産1の投資比率 <span class="math inline">\(w_1\)</span></td>
+<td style="text-align: right;">0.6087</td>
+</tr>
+<tr class="even">
+<td>期待リターン</td>
+<td style="text-align: right;">8.04%</td>
+</tr>
+<tr class="odd">
+<td>標準偏差</td>
+<td style="text-align: right;">19.87%</td>
+</tr>
+<tr class="even">
+<td>シャープ・レシオ</td>
+<td style="text-align: right;">0.2539</td>
+</tr>
+</tbody>
+</table>
+<p>講義で求めた接点ポートフォリオ（<span class="math inline">\(w_1=14/23\approx0.609\)</span>）と一致する。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>標準偏差</th>
+<th style="text-align: right;">0%</th>
+<th style="text-align: right;">10%</th>
+<th style="text-align: right;">20%</th>
+<th style="text-align: right;">30%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>資本市場線の期待リターン</td>
+<td style="text-align: right;">3.00%</td>
+<td style="text-align: right;">5.54%</td>
+<td style="text-align: right;">8.08%</td>
+<td style="text-align: right;">10.62%</td>
+</tr>
+</tbody>
+</table>
+<p><u>資本市場線は、安全資産（0%, 3%）から投資可能集合に接する直線であり、接点がTである。</u></p>
+</details>
+</section>
+<section id="練習4最適ポートフォリオ" class="level2">
+<h2 class="anchored" data-anchor-id="練習4最適ポートフォリオ">練習4：最適ポートフォリオ</h2>
+<!-- Beamer第12回 式(2)（w_r*=(μ_T−r_f)/(γσ_T²)）。Tは「練習1-3」シートの結果を参照。γ=3：w_r*=23/54≈0.4259。最大化はソルバー。 -->
+<div class="practice">
+<p>練習3の接点ポートフォリオTと安全資産に投資する。投資家の効用関数が<span class="math inline">\(U=\mu_p-\dfrac{\gamma}{2}\sigma_p^2\)</span>、リスク回避度が<span class="math inline">\(\gamma=3\)</span>のとき、ソルバーを用いて、効用が最大となるTへの配分比率<span class="math inline">\(w_r\)</span>と最適ポートフォリオ（各資産への投資比率）を求めなさい。また、<span class="math inline">\(w_r\)</span>を0から1まで0.01ずつ変化させたときの効用をグラフに描きなさい。</p>
+</div>
+<p>「練習4」シートを使う。Tの値は、練習3の結果を参照する。</p>
+<ol type="1">
+<li>C10:C13に、「練習1-3」シートのTの期待リターン（C31）、標準偏差（C32）、リスクフリー・レート（C15）、資産1の投資比率（C30）を参照する数式を入力し、C14にリスク回避度3を入力する。</li>
+<li>C17（変数セル）に初期値0.5を入力し、C18に期待リターン<span class="math inline">\(\mu_p=r_f+w_r(\mu_T-r_f)\)</span>、C19に標準偏差<span class="math inline">\(\sigma_p=w_r\sigma_T\)</span>、C20に効用<span class="math inline">\(U\)</span>を求める。</li>
+<li>ソルバーで、目的セルC20を<strong>最大値</strong>、変数セルC17、制約条件<code>C17&gt;=0</code>として解決する。</li>
+<li>C21に、公式<span class="math inline">\(w_r^{*}=(\mu_T-r_f)/(\gamma\sigma_T^2)\)</span>で配分比率を求め、C17と比べる。</li>
+<li>C24:C26に、最適ポートフォリオの資産1、資産2、安全資産への投資比率を求める。</li>
+<li>F10に<code>=C19</code>、G10に<code>=C18</code>、H10に<code>=C20</code>を入力し、E10:H111にデータテーブルを作成する（列の代入セル：C17）。配分比率（E列）を横軸、効用（H列）を縦軸として散布図を描き、効用が最大となる位置を確認する。</li>
+</ol>
+<p><u>C17は、ソルバーの変数セルとデータテーブルの代入セルを兼ねる。</u>データテーブルの値はC17の値に関係なく求まるため、ソルバーでC17が変わっても表とグラフは変わらない。</p>
+<details>
+<summary>
+計算後に確認：練習4の解答
+</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>セル</th>
+<th>入力する数式・設定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>C10</td>
+<td><code>='練習1-3'!C31</code></td>
+</tr>
+<tr class="even">
+<td>C11</td>
+<td><code>='練習1-3'!C32</code></td>
+</tr>
+<tr class="odd">
+<td>C12</td>
+<td><code>='練習1-3'!C15</code></td>
+</tr>
+<tr class="even">
+<td>C13</td>
+<td><code>='練習1-3'!C30</code></td>
+</tr>
+<tr class="odd">
+<td>C18</td>
+<td><code>=C12+C17*(C10-C12)</code></td>
+</tr>
+<tr class="even">
+<td>C19</td>
+<td><code>=C17*C11</code></td>
+</tr>
+<tr class="odd">
+<td>C20</td>
+<td><code>=C18-C14/2*C19^2</code></td>
+</tr>
+<tr class="even">
+<td>ソルバー</td>
+<td>目的セル C20（最大値）、変数セル C17、制約条件 C17&gt;=0</td>
+</tr>
+<tr class="odd">
+<td>C21</td>
+<td><code>=(C10-C12)/(C14*C11^2)</code></td>
+</tr>
+<tr class="even">
+<td>C24</td>
+<td><code>=C17*C13</code></td>
+</tr>
+<tr class="odd">
+<td>C25</td>
+<td><code>=C17*(1-C13)</code></td>
+</tr>
+<tr class="even">
+<td>C26</td>
+<td><code>=1-C17</code></td>
+</tr>
+<tr class="odd">
+<td>F11:H111</td>
+<td>データテーブル（列の代入セル：C17）</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>項目</th>
+<th style="text-align: right;">結果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tへの配分比率 <span class="math inline">\(w_r^{*}\)</span></td>
+<td style="text-align: right;">0.4259</td>
+</tr>
+<tr class="even">
+<td>期待リターン</td>
+<td style="text-align: right;">5.15%</td>
+</tr>
+<tr class="odd">
+<td>標準偏差</td>
+<td style="text-align: right;">8.46%</td>
+</tr>
+<tr class="even">
+<td>効用</td>
+<td style="text-align: right;">0.04074</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[w_r^{*}=\frac{\mu_T-r_f}{\gamma\,\sigma_T^2}=\frac{0.0804-0.03}{3\times0.1987^2}\approx0.4259\]</span></p>
+<p>ソルバーの結果は、公式による値と一致する。</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>最適ポートフォリオ</th>
+<th style="text-align: right;">投資比率</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>資産1</td>
+<td style="text-align: right;"><span class="math inline">\(0.4259\times60.87\%\approx25.93\%\)</span></td>
+</tr>
+<tr class="even">
+<td>資産2</td>
+<td style="text-align: right;"><span class="math inline">\(0.4259\times39.13\%\approx16.67\%\)</span></td>
+</tr>
+<tr class="odd">
+<td>安全資産</td>
+<td style="text-align: right;"><span class="math inline">\(1-0.4259\approx57.41\%\)</span></td>
+</tr>
+</tbody>
+</table>
+<p><u>資産1と資産2の比率（25.93：16.67）は、Tの比率（60.87：39.13）と同じである。リスク回避度が変わると、Tと安全資産の配分比率だけが変わる。</u></p>
+</details>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "コピーしました");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "コピーしました");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/kakyo1515\.github\.io\/finance_intro_exercise_2026-site\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../lessons/09/index.html" class="pagination-link" aria-label="第10回：ポートフォリオ理論 I">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">第10回：ポートフォリオ理論 I</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
